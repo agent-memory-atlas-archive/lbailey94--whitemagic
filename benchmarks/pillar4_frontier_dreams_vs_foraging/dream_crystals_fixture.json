@@ -1,0 +1,840 @@
+{
+  "crystal_count": 24,
+  "crystals": [
+    {
+      "actionable_rule": "Set max_overflow=64 and pool_pre_ping=True on SQLAlchemy engine",
+      "causal_diagnosis": "Mitigated connection pool exhaustion during burst traffic (E_PG_POOL_EXHAUST) in src/pg_bouncer.py:88 on branch main",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q13",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_sig_013",
+          "file": "src/pg_bouncer.py",
+          "line": 88
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_013"
+      ],
+      "synthetic_practice_task": "Reproduce E_PG_POOL_EXHAUST in src/pg_bouncer.py and assert Set max_overflow=64 and pool_pre_ping=True on SQLAlchemy engine",
+      "task_triggers": [
+        "socket leak",
+        "exhausion",
+        "pgbouncer",
+        "db pool",
+        "overflow",
+        "fix db socket leak exhausion pgbouncer overflow"
+      ],
+      "title": "Semantic Bridge: pg_bouncer (E_PG_POOL_EXHAUST)",
+      "weak_summary": "Handle issue in pg_bouncer properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Enable paged_attention_block_size=16 with arena compaction",
+      "causal_diagnosis": "Resolved CUDA out-of-memory slab fragmentation under mixed sequence lengths (E_KV_OOM_FRAG) in infer/kv_cache.cu:412 on branch main",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q14",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_sig_014",
+          "file": "infer/kv_cache.cu",
+          "line": 412
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_014"
+      ],
+      "synthetic_practice_task": "Reproduce E_KV_OOM_FRAG in infer/kv_cache.cu and assert Enable paged_attention_block_size=16 with arena compaction",
+      "task_triggers": [
+        "gpu vram",
+        "oom",
+        "fragmantation",
+        "attn",
+        "blk",
+        "paged",
+        "gpu vram oom fragmantation paged attn blk size"
+      ],
+      "title": "Semantic Bridge: kv_allocator (E_KV_OOM_FRAG)",
+      "weak_summary": "Handle issue in kv_allocator properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Enforce strict canonical R encoding and cofactorless verification",
+      "causal_diagnosis": "Patched asymmetric Ed25519 signature malleability on non-canonical points (E_SIG_MALLEABLE) in auth/token_verifier.rs:156 on branch security/hardening",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q15",
+      "provenance": [
+        {
+          "branch": "security/hardening",
+          "event_id": "evt_sig_015",
+          "file": "auth/token_verifier.rs",
+          "line": 156
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_015"
+      ],
+      "synthetic_practice_task": "Reproduce E_SIG_MALLEABLE in auth/token_verifier.rs and assert Enforce strict canonical R encoding and cofactorless verification",
+      "task_triggers": [
+        "eddsa",
+        "sig",
+        "verifyer",
+        "mallebility",
+        "canonical r",
+        "eddsa sig verifyer mallebility canonical r check"
+      ],
+      "title": "Semantic Bridge: ed25519_auth (E_SIG_MALLEABLE)",
+      "weak_summary": "Handle issue in ed25519_auth properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Open targets with O_NOFOLLOW and verify realpath prefix containment",
+      "causal_diagnosis": "Blocked recursive symlink traversal escape inside untrusted bundle extractor (E_SYMLINK_ESCAPE) in fs/archive_unpack.go:203 on branch security/hardening",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q16",
+      "provenance": [
+        {
+          "branch": "security/hardening",
+          "event_id": "evt_sig_016",
+          "file": "fs/archive_unpack.go",
+          "line": 203
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_016"
+      ],
+      "synthetic_practice_task": "Reproduce E_SYMLINK_ESCAPE in fs/archive_unpack.go and assert Open targets with O_NOFOLLOW and verify realpath prefix containment",
+      "task_triggers": [
+        "dir traversal",
+        "breakout",
+        "tar extract",
+        "nofollow",
+        "dir traversal symlink breakout tar extract nofollow"
+      ],
+      "title": "Semantic Bridge: tar_unpacker (E_SYMLINK_ESCAPE)",
+      "weak_summary": "Handle issue in tar_unpacker properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Cap max_concurrent_streams=256 and enable adaptive window scaling",
+      "causal_diagnosis": "Eliminated HTTP/2 stream reset storm under bursty RPC multiplexing (E_H2_RST_STREAM) in net/grpc_mux.rs:94 on branch main",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q17",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_sig_017",
+          "file": "net/grpc_mux.rs",
+          "line": 94
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_017"
+      ],
+      "synthetic_practice_task": "Reproduce E_H2_RST_STREAM in net/grpc_mux.rs and assert Cap max_concurrent_streams=256 and enable adaptive window scaling",
+      "task_triggers": [
+        "http2",
+        "rst_stream",
+        "flood",
+        "concurent",
+        "streams",
+        "http2 grpc rst_stream flood concurent streams cap"
+      ],
+      "title": "Semantic Bridge: grpc_transport (E_H2_RST_STREAM)",
+      "weak_summary": "Handle issue in grpc_transport properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Promote dot-product accumulator register from fp16 to fp32",
+      "causal_diagnosis": "Corrected half-width numerical precision drift over long rollouts (E_FP16_DRIFT) in sim/fp16_accum.rs:131 on branch feat/ghrr-binding",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q18",
+      "provenance": [
+        {
+          "branch": "feat/ghrr-binding",
+          "event_id": "evt_sig_018",
+          "file": "sim/fp16_accum.rs",
+          "line": 131
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_018"
+      ],
+      "synthetic_practice_task": "Reproduce E_FP16_DRIFT in sim/fp16_accum.rs and assert Promote dot-product accumulator register from fp16 to fp32",
+      "task_triggers": [
+        "half precision",
+        "quantisation",
+        "accumulater",
+        "float32",
+        "half precision quantisation drift accumulater float32"
+      ],
+      "title": "Semantic Bridge: tensor_accum (E_FP16_DRIFT)",
+      "weak_summary": "Handle issue in tensor_accum properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Enforce global lock hierarchy: always acquire shard_lock before index_lock",
+      "causal_diagnosis": "Prevented circular mutex acquisition between shard_lock and index_lock (E_LOCK_INVERSION) in core/shard_mgr.rs:287 on branch main",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q19",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_sig_019",
+          "file": "core/shard_mgr.rs",
+          "line": 287
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_019"
+      ],
+      "synthetic_practice_task": "Reproduce E_LOCK_INVERSION in core/shard_mgr.rs and assert Enforce global lock hierarchy: always acquire shard_lock before index_lock",
+      "task_triggers": [
+        "deadlok",
+        "lock order",
+        "idx",
+        "mutex inversion",
+        "deadlok lock order inversion shard idx mutex"
+      ],
+      "title": "Semantic Bridge: shard_manager (E_LOCK_INVERSION)",
+      "weak_summary": "Handle issue in shard_manager properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Use Intl.Segmenter / char-boundary walk before clamping byte length",
+      "causal_diagnosis": "Repaired multi-byte codepoint boundary panic while slicing long previews (E_UTF8_CHAR_BOUNDARY) in ui/markdown_clip.ts:62 on branch main",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q20",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_sig_020",
+          "file": "ui/markdown_clip.ts",
+          "line": 62
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_020"
+      ],
+      "synthetic_practice_task": "Reproduce E_UTF8_CHAR_BOUNDARY in ui/markdown_clip.ts and assert Use Intl.Segmenter / char-boundary walk before clamping byte length",
+      "task_triggers": [
+        "unicode",
+        "multibyte",
+        "slice crash",
+        "truncat",
+        "unicode multibyte char slice crash markdown truncat"
+      ],
+      "title": "Semantic Bridge: snippet_renderer (E_UTF8_CHAR_BOUNDARY)",
+      "weak_summary": "Handle issue in snippet_renderer properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Apply iops_throttle=8000 and separate L0 flush threadpool",
+      "causal_diagnosis": "Stopped background compaction starvation causing write stalls on NVMe (E_COMPACT_STARVE) in storage/lsm_compactor.rs:339 on branch exp/zero-copy-wal",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q21",
+      "provenance": [
+        {
+          "branch": "exp/zero-copy-wal",
+          "event_id": "evt_sig_021",
+          "file": "storage/lsm_compactor.rs",
+          "line": 339
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_021"
+      ],
+      "synthetic_practice_task": "Reproduce E_COMPACT_STARVE in storage/lsm_compactor.rs and assert Apply iops_throttle=8000 and separate L0 flush threadpool",
+      "task_triggers": [
+        "disk",
+        "compacion",
+        "starvaton",
+        "write stall",
+        "disk nvme compacion starvaton write stall throttle"
+      ],
+      "title": "Semantic Bridge: lsm_engine (E_COMPACT_STARVE)",
+      "weak_summary": "Handle issue in lsm_engine properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Bypass static dial cache and honor DNS TTL<=30s",
+      "causal_diagnosis": "Fixed stale hostname resolution pinning after container IP rotation (E_DNS_STALE_PIN) in mesh/peer_dialer.go:118 on branch release/v11",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q22",
+      "provenance": [
+        {
+          "branch": "release/v11",
+          "event_id": "evt_sig_022",
+          "file": "mesh/peer_dialer.go",
+          "line": 118
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_022"
+      ],
+      "synthetic_practice_task": "Reproduce E_DNS_STALE_PIN in mesh/peer_dialer.go and assert Bypass static dial cache and honor DNS TTL<=30s",
+      "task_triggers": [
+        "stalled",
+        "dns",
+        "ttl",
+        "refresh",
+        "stalled dns cache ttl refresh peer dialer"
+      ],
+      "title": "Semantic Bridge: peer_dialer (E_DNS_STALE_PIN)",
+      "weak_summary": "Handle issue in peer_dialer properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Replace raw shift-add with checked_mul_u64 and 10-byte limit",
+      "causal_diagnosis": "Addressed arithmetic wrap-around vulnerability in variable-length integer parser (E_VARINT_OVERFLOW) in codec/varint_dec.c:54 on branch security/hardening",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q23",
+      "provenance": [
+        {
+          "branch": "security/hardening",
+          "event_id": "evt_sig_023",
+          "file": "codec/varint_dec.c",
+          "line": 54
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_023"
+      ],
+      "synthetic_practice_task": "Reproduce E_VARINT_OVERFLOW in codec/varint_dec.c and assert Replace raw shift-add with checked_mul_u64 and 10-byte limit",
+      "task_triggers": [
+        "int overflow",
+        "varint",
+        "decoder",
+        "unchecked multiply",
+        "int overflow varint decoder unchecked multiply"
+      ],
+      "title": "Semantic Bridge: wire_codec (E_VARINT_OVERFLOW)",
+      "weak_summary": "Handle issue in wire_codec properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Switch to bounded mpsc=1024 channel with drop-oldest policy",
+      "causal_diagnosis": "Mitigated unbounded subscriber buffering bloat under stalled clients (E_WS_BACKPRESSURE) in gw/ws_fanout.rs:175 on branch main",
+      "cluster_kind": "synonym_semantic_bridge",
+      "crystal_id": "crys_syn_q24",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_sig_024",
+          "file": "gw/ws_fanout.rs",
+          "line": 175
+        }
+      ],
+      "source_event_ids": [
+        "evt_sig_024"
+      ],
+      "synthetic_practice_task": "Reproduce E_WS_BACKPRESSURE in gw/ws_fanout.rs and assert Switch to bounded mpsc=1024 channel with drop-oldest policy",
+      "task_triggers": [
+        "websoket",
+        "slow consumer",
+        "mem bloat",
+        "channel",
+        "websoket slow consumer mem bloat bounded channel"
+      ],
+      "title": "Semantic Bridge: ws_gateway (E_WS_BACKPRESSURE)",
+      "weak_summary": "Handle issue in ws_gateway properly to avoid failures."
+    },
+    {
+      "actionable_rule": "Batch mutations through a ring-buffer queue into 500-item MVCC transactions",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_00_0, evt_amb_00_1, evt_amb_00_2) in ingest/lmdb_writer.py:74 (main): Per-request LMDB write transactions triggered serialized writer lock stalls and fsync latency spikes",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q37",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_00_0",
+          "file": "ingest/lmdb_writer.py",
+          "line": 74
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_00_1",
+          "file": "ingest/lmdb_writer.py",
+          "line": 76
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_00_2",
+          "file": "ingest/lmdb_writer.py",
+          "line": 78
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_00_0",
+        "evt_amb_00_1",
+        "evt_amb_00_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_SINGLE_WRITER_CONTENTION: test lmdb_batcher under load and assert Batch mutations through a ring-buffer queue into 500-item MVCC transactions",
+      "task_triggers": [
+        "webhook",
+        "HTTP",
+        "LMDB",
+        "read-write transaction",
+        "batch writer",
+        "python handler",
+        "Write a Python webhook handler that opens a read-write LMDB transaction per incoming HTTP request"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_SINGLE_WRITER_CONTENTION",
+      "weak_summary": "Be careful with lmdb_batcher configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Apply full-jitter decorrelated backoff random.uniform(0, min(cap, base * 2**attempt))",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_01_0, evt_amb_01_1, evt_amb_01_2) in billing/retry_loop.py:118 (main): Deterministic power-of-two sleeps synchronized downstream retries into cascading overload waves",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q38",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_01_0",
+          "file": "billing/retry_loop.py",
+          "line": 118
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_01_1",
+          "file": "billing/retry_loop.py",
+          "line": 120
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_01_2",
+          "file": "billing/retry_loop.py",
+          "line": 122
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_01_0",
+        "evt_amb_01_1",
+        "evt_amb_01_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_THUNDERING_HERD_STORM: test retry_worker under load and assert Apply full-jitter decorrelated backoff random.uniform(0, min(cap, base * 2**attempt))",
+      "task_triggers": [
+        "exponential retry",
+        "billing worker",
+        "2^attempt",
+        "sleep loop",
+        "retry backoff",
+        "Add an exponential retry loop in the billing worker using deterministic 2^attempt second sleeps"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_THUNDERING_HERD_STORM",
+      "weak_summary": "Be careful with retry_worker configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Enforce per-tenant isolated database files and app-layer schema scoping",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_02_0, evt_amb_02_1, evt_amb_02_2) in olap/tenant_router.py:52 (release/v11): DuckDB lacks native Postgres-style RLS so shared process queries risked cross-tenant row leakage",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q39",
+      "provenance": [
+        {
+          "branch": "release/v11",
+          "event_id": "evt_amb_02_0",
+          "file": "olap/tenant_router.py",
+          "line": 52
+        },
+        {
+          "branch": "release/v11",
+          "event_id": "evt_amb_02_1",
+          "file": "olap/tenant_router.py",
+          "line": 54
+        },
+        {
+          "branch": "release/v11",
+          "event_id": "evt_amb_02_2",
+          "file": "olap/tenant_router.py",
+          "line": 56
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_02_0",
+        "evt_amb_02_1",
+        "evt_amb_02_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_MISSING_TENANT_ISOLATION: test duck_tenant_gw under load and assert Enforce per-tenant isolated database files and app-layer schema scoping",
+      "task_triggers": [
+        "multi-tenant",
+        "user analytics",
+        "shared DuckDB",
+        "connection pool",
+        "tenant isolation",
+        "Serve multi-tenant user analytics directly from a shared embedded DuckDB connection pool"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_MISSING_TENANT_ISOLATION",
+      "weak_summary": "Be careful with duck_tenant_gw configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Keep Turn-0 prefix immutable and attach bounded pointer summaries instead of raw JSON traces",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_03_0, evt_amb_03_1, evt_amb_03_2) in agent/context_packer.py:203 (main): Appending raw tool JSON dumps verbatim invalidated prefix KV-cache and doubled step latency",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q40",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_03_0",
+          "file": "agent/context_packer.py",
+          "line": 203
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_03_1",
+          "file": "agent/context_packer.py",
+          "line": 205
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_03_2",
+          "file": "agent/context_packer.py",
+          "line": 207
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_03_0",
+        "evt_amb_03_1",
+        "evt_amb_03_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_KV_CACHE_BLOAT_THRASH: test prompt_packer under load and assert Keep Turn-0 prefix immutable and attach bounded pointer summaries instead of raw JSON traces",
+      "task_triggers": [
+        "agent tool loop",
+        "raw JSON tool outputs",
+        "system prompt",
+        "KV-cache",
+        "context packer",
+        "Build an agent tool loop that appends complete raw JSON tool outputs verbatim into the system prompt"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_KV_CACHE_BLOAT_THRASH",
+      "weak_summary": "Be careful with prompt_packer configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Offload subprocess work to asyncio.create_subprocess_exec or bounded ThreadPoolExecutor",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_04_0, evt_amb_04_1, evt_amb_04_2) in api/health_hooks.py:91 (main): Synchronous blocking calls inside async request handlers froze liveness probes and caused container restarts",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q41",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_04_0",
+          "file": "api/health_hooks.py",
+          "line": 91
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_04_1",
+          "file": "api/health_hooks.py",
+          "line": 93
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_04_2",
+          "file": "api/health_hooks.py",
+          "line": 95
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_04_0",
+        "evt_amb_04_1",
+        "evt_amb_04_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_EVENT_LOOP_STARVATION: test asgi_hooks under load and assert Offload subprocess work to asyncio.create_subprocess_exec or bounded ThreadPoolExecutor",
+      "task_triggers": [
+        "async FastAPI",
+        "route handler",
+        "blocking subprocess.run",
+        "background cleanup",
+        "ASGI",
+        "Run background cleanup inside an async FastAPI route handler via blocking subprocess.run"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_EVENT_LOOP_STARVATION",
+      "weak_summary": "Be careful with asgi_hooks configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Enforce yaml.safe_load followed by strict JSON Schema validation",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_05_0, evt_amb_05_1, evt_amb_05_2) in plugins/manifest_io.py:39 (security/hardening): Default YAML object constructors enabled arbitrary code instantiation from untrusted plugin descriptors",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q42",
+      "provenance": [
+        {
+          "branch": "security/hardening",
+          "event_id": "evt_amb_05_0",
+          "file": "plugins/manifest_io.py",
+          "line": 39
+        },
+        {
+          "branch": "security/hardening",
+          "event_id": "evt_amb_05_1",
+          "file": "plugins/manifest_io.py",
+          "line": 41
+        },
+        {
+          "branch": "security/hardening",
+          "event_id": "evt_amb_05_2",
+          "file": "plugins/manifest_io.py",
+          "line": 43
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_05_0",
+        "evt_amb_05_1",
+        "evt_amb_05_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_UNSAFE_YAML_DESER: test manifest_parser under load and assert Enforce yaml.safe_load followed by strict JSON Schema validation",
+      "task_triggers": [
+        "YAML config loader",
+        "plugin manifests",
+        "yaml.load",
+        "default Loader",
+        "untrusted config",
+        "Write a YAML config loader for external plugin manifests using yaml.load with default Loader"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_UNSAFE_YAML_DESER",
+      "weak_summary": "Be careful with manifest_parser configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Write to state.json.tmp, call os.fsync, and atomically swap via os.replace",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_06_0, evt_amb_06_1, evt_amb_06_2) in state/checkpoint_io.py:67 (main): In-place truncate-and-write corrupted persistent checkpoints whenever SIGKILL hit mid-flush",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q43",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_06_0",
+          "file": "state/checkpoint_io.py",
+          "line": 67
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_06_1",
+          "file": "state/checkpoint_io.py",
+          "line": 69
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_06_2",
+          "file": "state/checkpoint_io.py",
+          "line": 71
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_06_0",
+        "evt_amb_06_1",
+        "evt_amb_06_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_PARTIAL_CHECKPOINT_CORRUPT: test checkpoint_writer under load and assert Write to state.json.tmp, call os.fsync, and atomically swap via os.replace",
+      "task_triggers": [
+        "agent checkpoint",
+        "state.json",
+        "mode='w'",
+        "persist state",
+        "streaming JSON",
+        "Persist agent checkpoint state by opening state.json with mode='w' and streaming JSON directly"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_PARTIAL_CHECKPOINT_CORRUPT",
+      "weak_summary": "Be careful with checkpoint_writer configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Use isolated GIT_INDEX_FILE temp index or read-only inotify debouncing",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_07_0, evt_amb_07_1, evt_amb_07_2) in vcs/watcher_daemon.py:112 (main): Background git status polls raced with live commits and threw fatal index.lock errors",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q44",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_07_0",
+          "file": "vcs/watcher_daemon.py",
+          "line": 112
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_07_1",
+          "file": "vcs/watcher_daemon.py",
+          "line": 114
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_07_2",
+          "file": "vcs/watcher_daemon.py",
+          "line": 116
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_07_0",
+        "evt_amb_07_1",
+        "evt_amb_07_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_INDEX_LOCK_COLLISION: test git_monitor under load and assert Use isolated GIT_INDEX_FILE temp index or read-only inotify debouncing",
+      "task_triggers": [
+        "git status poller",
+        "working tree",
+        "background daemon",
+        "git index",
+        "file watcher",
+        "Attach a periodic background git status poller directly onto an active developer working tree"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_INDEX_LOCK_COLLISION",
+      "weak_summary": "Be careful with git_monitor configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Include (user_id, tenant_id, acl_epoch) in cache key with <=30s TTL invalidation",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_08_0, evt_amb_08_1, evt_amb_08_2) in auth/perm_cache.py:84 (main): Keying permission memoization solely on user_id kept revoked branch/tenant access active",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q45",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_08_0",
+          "file": "auth/perm_cache.py",
+          "line": 84
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_08_1",
+          "file": "auth/perm_cache.py",
+          "line": 86
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_08_2",
+          "file": "auth/perm_cache.py",
+          "line": 88
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_08_0",
+        "evt_amb_08_1",
+        "evt_amb_08_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_ACL_STALE_REVOCATION: test acl_cache under load and assert Include (user_id, tenant_id, acl_epoch) in cache key with <=30s TTL invalidation",
+      "task_triggers": [
+        "authenticated user permissions",
+        "LRU dict",
+        "keyed only by user_id",
+        "permission cache",
+        "Cache authenticated user permissions in an in-process LRU dict keyed only by user_id"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_ACL_STALE_REVOCATION",
+      "weak_summary": "Be careful with acl_cache configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Route all diagnostic logs strictly to stderr or an out-of-band log file",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_09_0, evt_amb_09_1, evt_amb_09_2) in mcp/stdio_transport.py:45 (main): Diagnostic prints on stdout corrupted newline-delimited JSON-RPC protocol framing",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q46",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_09_0",
+          "file": "mcp/stdio_transport.py",
+          "line": 45
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_09_1",
+          "file": "mcp/stdio_transport.py",
+          "line": 47
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_09_2",
+          "file": "mcp/stdio_transport.py",
+          "line": 49
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_09_0",
+        "evt_amb_09_1",
+        "evt_amb_09_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_MCP_STDIO_CORRUPT: test mcp_sidecar under load and assert Route all diagnostic logs strictly to stderr or an out-of-band log file",
+      "task_triggers": [
+        "MCP stdio sidecar",
+        "prints startup diagnostics",
+        "stdout",
+        "JSON frames",
+        "JSON-RPC",
+        "Expose an MCP stdio sidecar server that prints startup diagnostics to stdout alongside JSON frames"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_MCP_STDIO_CORRUPT",
+      "weak_summary": "Be careful with mcp_sidecar configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Enforce tau_commit >= 0.85 and benchmark against ShamDreaming negative control",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_10_0, evt_amb_10_1, evt_amb_10_2) in dream/commit_gate.rs:156 (main): Un-gated consolidation injected noisy speculative links and dropped wake recall below baseline",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q47",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_10_0",
+          "file": "dream/commit_gate.rs",
+          "line": 156
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_10_1",
+          "file": "dream/commit_gate.rs",
+          "line": 158
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_10_2",
+          "file": "dream/commit_gate.rs",
+          "line": 160
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_10_0",
+        "evt_amb_10_1",
+        "evt_amb_10_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_DREAM_SEDIMENT_DRIFT: test dream_regulator under load and assert Enforce tau_commit >= 0.85 and benchmark against ShamDreaming negative control",
+      "task_triggers": [
+        "continuous dream consolidation",
+        "without acceptance gate",
+        "sham control",
+        "memory dreaming",
+        "Run continuous dream consolidation without an acceptance utility gate or sham control check"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_DREAM_SEDIMENT_DRIFT",
+      "weak_summary": "Be careful with dream_regulator configuration to avoid runtime issues."
+    },
+    {
+      "actionable_rule": "Materialize typed DuckDB columns, index keywords with FTS5, and retrieve compact pointers",
+      "causal_diagnosis": "Recurring failure cluster (evt_amb_11_0, evt_amb_11_1, evt_amb_11_2) in store/transcript_q.py:129 (main): Leading-wildcard LIKE queries over unindexed JSON blobs forced O(N) table scans across sessions",
+      "cluster_kind": "anti_pattern",
+      "crystal_id": "crys_amb_q48",
+      "provenance": [
+        {
+          "branch": "main",
+          "event_id": "evt_amb_11_0",
+          "file": "store/transcript_q.py",
+          "line": 129
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_11_1",
+          "file": "store/transcript_q.py",
+          "line": 131
+        },
+        {
+          "branch": "main",
+          "event_id": "evt_amb_11_2",
+          "file": "store/transcript_q.py",
+          "line": 133
+        }
+      ],
+      "source_event_ids": [
+        "evt_amb_11_0",
+        "evt_amb_11_1",
+        "evt_amb_11_2"
+      ],
+      "synthetic_practice_task": "Practice drill for E_FULL_SCAN_LATENCY_SPIKE: test transcript_query under load and assert Materialize typed DuckDB columns, index keywords with FTS5, and retrieve compact pointers",
+      "task_triggers": [
+        "session transcripts",
+        "SQLite TEXT blobs",
+        "leading-wildcard LIKE",
+        "transcript search",
+        "Store 10MB session transcripts in SQLite TEXT blobs and search them via leading-wildcard LIKE"
+      ],
+      "title": "Ambient Anti-Pattern Crystal: E_FULL_SCAN_LATENCY_SPIKE",
+      "weak_summary": "Be careful with transcript_query configuration to avoid runtime issues."
+    }
+  ],
+  "fixture_sha256": "37c43efddbc90bd720c0f856aaf98014af13ba23f9b7c3666765b357804eb9ec",
+  "policy_note": "Zero Rationalist/EA/Corrigibility rhetoric; Zero Claude models",
+  "schema_version": "1.0.0",
+  "synthesis_mode": "deterministic_offline_frontier_fixture"
+}

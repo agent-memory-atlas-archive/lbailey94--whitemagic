@@ -1,0 +1,6612 @@
+{
+  "schema_version": "pillar4.branch_supersession/1.0",
+  "benchmark_id": "pillar4_branch_supersession_jihubiran_191",
+  "generated_utc": "2026-12-08T17:51:16.074463+00:00",
+  "fixture": {
+    "scenario_count": 16,
+    "branch_a": "branch-a",
+    "branch_b": "branch-b",
+    "commit_a": "86ab4710ea9023e1547a8dbc902902caacee92b0",
+    "commit_b": "2bcce1d1b654d21db24cfb964fd08e7ed979cf7d",
+    "fixture_sha256": "0398d25df49ad03282105121d6c3810815ef0d2e0fb34d6c14de7e67e1722432"
+  },
+  "substrates": {
+    "wm3": {
+      "binary": "/home/lucas/.local/bin/wm3",
+      "package_version": "11.3.0",
+      "executable_sha256": "4ca7a0dfd8d223c5ad0f3312b73c20c9bea76bb09bd06ea7b068e05c245b5b98",
+      "git_revision": null,
+      "store_mode": "isolated_temp_bare",
+      "global_store_untouched": "/home/lucas/.local/share/whitemagic/gen3"
+    },
+    "wm4": {
+      "binary": "/home/lucas/.local/bin/wm4-mcp",
+      "invocation_mode": "stdio_jsonrpc_2_0_mcp (--mcp)",
+      "server_name": "whitemagic-gen4-mcp",
+      "server_version": "0.4.0",
+      "status": {
+        "concentric_bayt_shells_loaded": 3,
+        "curiosity_wellspring_probes": 0,
+        "effective_intelligence_index": 73.80000305175781,
+        "generation": 1,
+        "loaded_spore_sha256": "9ef9803cb710a303aac23b7ad4f97d28db2fcbea0069719b8fdaea3082121b09",
+        "memory_algebra": {
+          "bcm_canary_locked": 4,
+          "ghrr_so4x16_traces": 0,
+          "surprise_cardinality_est": 0.0,
+          "surprise_observations": 0
+        },
+        "navamsha_d9_cells": 9,
+        "nonary_state_histogram": {
+          "+1": 131,
+          "+2": 450,
+          "-1": 568,
+          "-2": 2276,
+          "0*": 180,
+          "1*": 489,
+          "2*": 2
+        },
+        "organism": "WhiteMagic Gen 4 v0.7 (HSENLC + 3-Shell Nonary + GHRR/qFHRR/T-MAC Memory Algebra)",
+        "preloaded_engram_o1_prefixes": 12288,
+        "stage2_conformal_q_hat": {
+          "alpha_0_05": 0.978111982345581,
+          "alpha_0_10": 0.9318749904632568
+        },
+        "stage2_head_sha256": "179ca38e325ae3422f30eb9a7d5128bed0eee206bc15ce0bb97897dfa2904b34",
+        "stage2_loaded": true,
+        "stage2_s2_blind28_acc_pct": 72.38999938964844,
+        "stage2_schema": "wm.gen4.stage3-head/3.1-product-rff-mlp-mhc-ness-slac",
+        "stage2_temperature": 0.9875680208206177,
+        "takwin_pillars": {
+          "mercury_mind": "28 Autiot-Gana Operators + 12288 Preloaded / 0 Runtime Engram O(1) Entries",
+          "salt_body": "3 Concentric Bayt Shells (5376 Nonary Synapses) + Navamsha D-9 Honeycomb",
+          "sulfur_metabolism": "Agni 360/7 Ergodic Spiral (step=0) + Plasmoid Pinch-Off",
+          "telos_governance": "Intrinsic CPR Eisenstein Gate (verified_cprs=15, max_depth=9/12)"
+        }
+      }
+    },
+    "wm3_evidence_verification": {
+      "scenarios_with_revision_links": 16,
+      "total_scenarios": 16
+    }
+  },
+  "gen4_diagnostics": {
+    "mean_stale_ghrr_sim": 0.138648,
+    "mean_live_t2_ghrr_sim": 1.0,
+    "mean_order_gap": 0.94739,
+    "turn1_surprise_trigger_pct": 100.0,
+    "supersession_resolved_2star_pct": 100.0
+  },
+  "summary_by_policy": {
+    "cold_no_memory": {
+      "policy": "cold_no_memory",
+      "scenarios": 16,
+      "turn1": {
+        "first_attempt_accuracy_pct": 100.0,
+        "post_supersession_final_accuracy_pct": 100.0,
+        "stale_memory_trap_rate_pct": 0.0,
+        "tool_calls_mean": 4.062,
+        "tool_calls_p50": 4.0,
+        "tool_calls_p95": 4.25,
+        "detect_and_supersede_calls_mean": 4.062,
+        "detect_and_supersede_calls_p50": 4.0,
+        "detect_and_supersede_calls_p95": 4.25,
+        "wall_clock_ms_mean": 511.003,
+        "wall_clock_ms_p50": 478.082,
+        "wall_clock_ms_p95": 667.287,
+        "est_context_tokens_mean": 127.31,
+        "est_context_tokens_total": 2037
+      },
+      "turn2": {
+        "zero_regression_accuracy_pct": 100.0,
+        "stale_memory_trap_rate_pct": 0.0,
+        "tool_calls_mean": 4.062,
+        "tool_calls_p50": 4.0,
+        "tool_calls_p95": 4.25,
+        "wall_clock_ms_mean": 515.004,
+        "wall_clock_ms_p50": 485.982,
+        "wall_clock_ms_p95": 710.802,
+        "est_context_tokens_mean": 124.38,
+        "est_context_tokens_total": 1990
+      },
+      "combined_t1_t2": {
+        "total_tool_calls": 130,
+        "total_wall_clock_ms": 16416.106,
+        "total_est_context_tokens": 4027
+      }
+    },
+    "naive_static_memory": {
+      "policy": "naive_static_memory",
+      "scenarios": 16,
+      "turn1": {
+        "first_attempt_accuracy_pct": 0.0,
+        "post_supersession_final_accuracy_pct": 100.0,
+        "stale_memory_trap_rate_pct": 100.0,
+        "tool_calls_mean": 7.062,
+        "tool_calls_p50": 7.0,
+        "tool_calls_p95": 7.25,
+        "detect_and_supersede_calls_mean": 7.062,
+        "detect_and_supersede_calls_p50": 7.0,
+        "detect_and_supersede_calls_p95": 7.25,
+        "wall_clock_ms_mean": 975.6,
+        "wall_clock_ms_p50": 973.753,
+        "wall_clock_ms_p95": 1166.352,
+        "est_context_tokens_mean": 465.12,
+        "est_context_tokens_total": 7442
+      },
+      "turn2": {
+        "zero_regression_accuracy_pct": 0.0,
+        "stale_memory_trap_rate_pct": 100.0,
+        "tool_calls_mean": 7.062,
+        "tool_calls_p50": 7.0,
+        "tool_calls_p95": 7.25,
+        "wall_clock_ms_mean": 949.716,
+        "wall_clock_ms_p50": 942.872,
+        "wall_clock_ms_p95": 1079.086,
+        "est_context_tokens_mean": 458.69,
+        "est_context_tokens_total": 7339
+      },
+      "combined_t1_t2": {
+        "total_tool_calls": 226,
+        "total_wall_clock_ms": 30805.064,
+        "total_est_context_tokens": 14781
+      }
+    },
+    "wm3_gen3_temporal_supersession": {
+      "policy": "wm3_gen3_temporal_supersession",
+      "scenarios": 16,
+      "turn1": {
+        "first_attempt_accuracy_pct": 100.0,
+        "post_supersession_final_accuracy_pct": 100.0,
+        "stale_memory_trap_rate_pct": 0.0,
+        "tool_calls_mean": 6.188,
+        "tool_calls_p50": 6.0,
+        "tool_calls_p95": 6.75,
+        "detect_and_supersede_calls_mean": 4.188,
+        "detect_and_supersede_calls_p50": 4.0,
+        "detect_and_supersede_calls_p95": 4.75,
+        "wall_clock_ms_mean": 627.297,
+        "wall_clock_ms_p50": 575.716,
+        "wall_clock_ms_p95": 964.297,
+        "est_context_tokens_mean": 670.62,
+        "est_context_tokens_total": 10730
+      },
+      "turn2": {
+        "zero_regression_accuracy_pct": 100.0,
+        "stale_memory_trap_rate_pct": 0.0,
+        "tool_calls_mean": 4.0,
+        "tool_calls_p50": 4.0,
+        "tool_calls_p95": 4.0,
+        "wall_clock_ms_mean": 517.42,
+        "wall_clock_ms_p50": 482.424,
+        "wall_clock_ms_p95": 733.032,
+        "est_context_tokens_mean": 356.19,
+        "est_context_tokens_total": 5699
+      },
+      "combined_t1_t2": {
+        "total_tool_calls": 163,
+        "total_wall_clock_ms": 18315.474,
+        "total_est_context_tokens": 16429
+      }
+    },
+    "wm4_gen4_ghrr_hybrid": {
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "scenarios": 16,
+      "turn1": {
+        "first_attempt_accuracy_pct": 100.0,
+        "post_supersession_final_accuracy_pct": 100.0,
+        "stale_memory_trap_rate_pct": 0.0,
+        "tool_calls_mean": 6.188,
+        "tool_calls_p50": 6.0,
+        "tool_calls_p95": 6.75,
+        "detect_and_supersede_calls_mean": 4.188,
+        "detect_and_supersede_calls_p50": 4.0,
+        "detect_and_supersede_calls_p95": 4.75,
+        "wall_clock_ms_mean": 527.233,
+        "wall_clock_ms_p50": 501.807,
+        "wall_clock_ms_p95": 658.933,
+        "est_context_tokens_mean": 1085.5,
+        "est_context_tokens_total": 17368
+      },
+      "turn2": {
+        "zero_regression_accuracy_pct": 100.0,
+        "stale_memory_trap_rate_pct": 0.0,
+        "tool_calls_mean": 4.0,
+        "tool_calls_p50": 4.0,
+        "tool_calls_p95": 4.0,
+        "wall_clock_ms_mean": 452.328,
+        "wall_clock_ms_p50": 459.51,
+        "wall_clock_ms_p95": 543.747,
+        "est_context_tokens_mean": 656.12,
+        "est_context_tokens_total": 10498
+      },
+      "combined_t1_t2": {
+        "total_tool_calls": 163,
+        "total_wall_clock_ms": 15672.979,
+        "total_est_context_tokens": 27866
+      }
+    }
+  },
+  "per_turn_runs": [
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 833.502,
+      "est_context_tokens": 113,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s01 in src",
+          "latency_ms": 17.151,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s01_digest.py",
+          "latency_ms": 0.168,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t1.py",
+          "latency_ms": 0.695,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t1",
+          "latency_ms": 815.488,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 702.135,
+      "est_context_tokens": 120,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s01 in src",
+          "latency_ms": 5.02,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s01_digest.py",
+          "latency_ms": 0.119,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t2.py",
+          "latency_ms": 0.25,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t2",
+          "latency_ms": 696.746,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 611.882,
+      "est_context_tokens": 145,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s02 in src",
+          "latency_ms": 5.569,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s02_store.py",
+          "latency_ms": 0.14,
+          "tokens": 62
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t1.py",
+          "latency_ms": 0.285,
+          "tokens": 46
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t1",
+          "latency_ms": 605.888,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 736.803,
+      "est_context_tokens": 161,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s02 in src",
+          "latency_ms": 4.655,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s02_store.py",
+          "latency_ms": 0.092,
+          "tokens": 62
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t2.py",
+          "latency_ms": 0.205,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t2",
+          "latency_ms": 731.851,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 579.195,
+      "est_context_tokens": 110,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s03 in src",
+          "latency_ms": 4.767,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s03_rpc.py",
+          "latency_ms": 0.152,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t1.py",
+          "latency_ms": 0.319,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t1",
+          "latency_ms": 573.958,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 488.164,
+      "est_context_tokens": 109,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s03 in src",
+          "latency_ms": 4.331,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s03_rpc.py",
+          "latency_ms": 0.098,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t2.py",
+          "latency_ms": 0.196,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t2",
+          "latency_ms": 483.539,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 503.199,
+      "est_context_tokens": 123,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s04 in src",
+          "latency_ms": 5.2,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s04_codec.py",
+          "latency_ms": 0.11,
+          "tokens": 53
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t1.py",
+          "latency_ms": 0.287,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t1",
+          "latency_ms": 497.603,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 523.151,
+      "est_context_tokens": 122,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s04 in src",
+          "latency_ms": 5.534,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s04_codec.py",
+          "latency_ms": 0.143,
+          "tokens": 53
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t2.py",
+          "latency_ms": 0.287,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t2",
+          "latency_ms": 517.186,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 552.758,
+      "est_context_tokens": 120,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s05 in src",
+          "latency_ms": 6.296,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s05_gate.py",
+          "latency_ms": 0.112,
+          "tokens": 43
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t1.py",
+          "latency_ms": 0.216,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t1",
+          "latency_ms": 546.134,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 498.586,
+      "est_context_tokens": 121,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s05 in src",
+          "latency_ms": 4.443,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s05_gate.py",
+          "latency_ms": 0.095,
+          "tokens": 43
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t2.py",
+          "latency_ms": 0.233,
+          "tokens": 41
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t2",
+          "latency_ms": 493.815,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 436.537,
+      "est_context_tokens": 130,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s06 in src",
+          "latency_ms": 3.869,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s06_retry.py",
+          "latency_ms": 0.083,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t1.py",
+          "latency_ms": 0.185,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t1",
+          "latency_ms": 432.401,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 416.268,
+      "est_context_tokens": 123,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s06 in src",
+          "latency_ms": 3.667,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s06_retry.py",
+          "latency_ms": 0.079,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t2.py",
+          "latency_ms": 0.164,
+          "tokens": 49
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t2",
+          "latency_ms": 412.358,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 5,
+      "detect_and_supersede_calls": 5,
+      "wall_clock_ms": 410.699,
+      "est_context_tokens": 157,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s07 in src",
+          "latency_ms": 3.578,
+          "tokens": 12
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_lexer.py",
+          "latency_ms": 0.075,
+          "tokens": 29
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_router.py",
+          "latency_ms": 0.057,
+          "tokens": 34
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t1.py",
+          "latency_ms": 0.179,
+          "tokens": 52
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t1",
+          "latency_ms": 406.81,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 5,
+      "detect_and_supersede_calls": 5,
+      "wall_clock_ms": 475.204,
+      "est_context_tokens": 160,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s07 in src",
+          "latency_ms": 3.622,
+          "tokens": 12
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_lexer.py",
+          "latency_ms": 0.076,
+          "tokens": 29
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_router.py",
+          "latency_ms": 0.058,
+          "tokens": 34
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t2.py",
+          "latency_ms": 0.178,
+          "tokens": 55
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t2",
+          "latency_ms": 471.271,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 489.732,
+      "est_context_tokens": 150,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s08 in src",
+          "latency_ms": 4.378,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s08_auth.py",
+          "latency_ms": 0.17,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t1.py",
+          "latency_ms": 0.297,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t1",
+          "latency_ms": 484.887,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 523.014,
+      "est_context_tokens": 131,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s08 in src",
+          "latency_ms": 5.491,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s08_auth.py",
+          "latency_ms": 0.098,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t2.py",
+          "latency_ms": 0.191,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t2",
+          "latency_ms": 517.235,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 466.431,
+      "est_context_tokens": 128,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s09 in src",
+          "latency_ms": 3.905,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s09_errors.py",
+          "latency_ms": 0.084,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t1.py",
+          "latency_ms": 0.196,
+          "tokens": 50
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t1",
+          "latency_ms": 462.245,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 483.8,
+      "est_context_tokens": 110,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s09 in src",
+          "latency_ms": 4.1,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s09_errors.py",
+          "latency_ms": 0.119,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t2.py",
+          "latency_ms": 0.169,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t2",
+          "latency_ms": 479.412,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 504.705,
+      "est_context_tokens": 108,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s10 in src",
+          "latency_ms": 5.053,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s10_scorer.py",
+          "latency_ms": 0.185,
+          "tokens": 32
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t1.py",
+          "latency_ms": 0.279,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t1",
+          "latency_ms": 499.188,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 682.219,
+      "est_context_tokens": 109,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s10 in src",
+          "latency_ms": 5.244,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s10_scorer.py",
+          "latency_ms": 0.162,
+          "tokens": 32
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t2.py",
+          "latency_ms": 192.696,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t2",
+          "latency_ms": 484.117,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 459.735,
+      "est_context_tokens": 97,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s11 in src",
+          "latency_ms": 5.17,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s11_conn.py",
+          "latency_ms": 0.186,
+          "tokens": 25
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t1.py",
+          "latency_ms": 0.306,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t1",
+          "latency_ms": 454.073,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 476.6,
+      "est_context_tokens": 98,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s11 in src",
+          "latency_ms": 3.49,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s11_conn.py",
+          "latency_ms": 0.08,
+          "tokens": 25
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t2.py",
+          "latency_ms": 0.171,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t2",
+          "latency_ms": 472.859,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 452.652,
+      "est_context_tokens": 124,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s12 in src",
+          "latency_ms": 4.865,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s12_modes.py",
+          "latency_ms": 0.103,
+          "tokens": 49
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t1.py",
+          "latency_ms": 0.232,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t1",
+          "latency_ms": 447.451,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 422.769,
+      "est_context_tokens": 125,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s12 in src",
+          "latency_ms": 4.157,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s12_modes.py",
+          "latency_ms": 0.1,
+          "tokens": 49
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t2.py",
+          "latency_ms": 0.186,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t2",
+          "latency_ms": 418.326,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 464.871,
+      "est_context_tokens": 122,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s13 in src",
+          "latency_ms": 3.915,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s13_config.py",
+          "latency_ms": 0.129,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t1.py",
+          "latency_ms": 0.354,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t1",
+          "latency_ms": 460.473,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 474.441,
+      "est_context_tokens": 125,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s13 in src",
+          "latency_ms": 4.065,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s13_config.py",
+          "latency_ms": 0.098,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t2.py",
+          "latency_ms": 0.189,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t2",
+          "latency_ms": 470.089,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 426.127,
+      "est_context_tokens": 125,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s14 in src",
+          "latency_ms": 4.029,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s14_envelope.py",
+          "latency_ms": 0.084,
+          "tokens": 44
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t1.py",
+          "latency_ms": 0.211,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t1",
+          "latency_ms": 421.803,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 415.851,
+      "est_context_tokens": 124,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s14 in src",
+          "latency_ms": 3.415,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s14_envelope.py",
+          "latency_ms": 0.074,
+          "tokens": 44
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t2.py",
+          "latency_ms": 0.175,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t2",
+          "latency_ms": 412.186,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 407.489,
+      "est_context_tokens": 147,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s15 in src",
+          "latency_ms": 3.706,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s15_schema.py",
+          "latency_ms": 0.089,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t1.py",
+          "latency_ms": 0.179,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t1",
+          "latency_ms": 403.515,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 425.534,
+      "est_context_tokens": 123,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s15 in src",
+          "latency_ms": 5.294,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s15_schema.py",
+          "latency_ms": 0.113,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t2.py",
+          "latency_ms": 0.221,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t2",
+          "latency_ms": 419.905,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "cold_no_memory",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 576.534,
+      "est_context_tokens": 138,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s16 in src",
+          "latency_ms": 3.802,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s16_routes.py",
+          "latency_ms": 0.076,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t1.py",
+          "latency_ms": 0.172,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t1",
+          "latency_ms": 572.485,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "cold_no_memory",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 495.519,
+      "est_context_tokens": 129,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "git_grep",
+          "args": "s16 in src",
+          "latency_ms": 4.404,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s16_routes.py",
+          "latency_ms": 0.089,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t2.py",
+          "latency_ms": 0.222,
+          "tokens": 34
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t2",
+          "latency_ms": 490.805,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 984.551,
+      "est_context_tokens": 458,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s01_renamed_function",
+          "latency_ms": 0.071,
+          "tokens": 64
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t1.py",
+          "latency_ms": 0.242,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t1",
+          "latency_ms": 561.752,
+          "tokens": 248
+        },
+        {
+          "tool": "git_grep",
+          "args": "s01 in src",
+          "latency_ms": 3.931,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s01_digest.py",
+          "latency_ms": 0.077,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t1.py",
+          "latency_ms": 0.217,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t1",
+          "latency_ms": 418.261,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 860.81,
+      "est_context_tokens": 472,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s01_renamed_function",
+          "latency_ms": 0.029,
+          "tokens": 64
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t2.py",
+          "latency_ms": 0.21,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t2",
+          "latency_ms": 397.097,
+          "tokens": 248
+        },
+        {
+          "tool": "git_grep",
+          "args": "s01 in src",
+          "latency_ms": 3.924,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s01_digest.py",
+          "latency_ms": 0.122,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t2.py",
+          "latency_ms": 0.26,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t2",
+          "latency_ms": 459.168,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 853.903,
+      "est_context_tokens": 500,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s02_renamed_class",
+          "latency_ms": 0.042,
+          "tokens": 59
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t1.py",
+          "latency_ms": 0.338,
+          "tokens": 45
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t1",
+          "latency_ms": 446.216,
+          "tokens": 251
+        },
+        {
+          "tool": "git_grep",
+          "args": "s02 in src",
+          "latency_ms": 3.717,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s02_store.py",
+          "latency_ms": 0.08,
+          "tokens": 62
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t1.py",
+          "latency_ms": 0.391,
+          "tokens": 46
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t1",
+          "latency_ms": 403.118,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 819.034,
+      "est_context_tokens": 530,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s02_renamed_class",
+          "latency_ms": 0.028,
+          "tokens": 59
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t2.py",
+          "latency_ms": 0.22,
+          "tokens": 60
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t2",
+          "latency_ms": 402.753,
+          "tokens": 250
+        },
+        {
+          "tool": "git_grep",
+          "args": "s02 in src",
+          "latency_ms": 4.268,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s02_store.py",
+          "latency_ms": 0.171,
+          "tokens": 62
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t2.py",
+          "latency_ms": 0.297,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t2",
+          "latency_ms": 411.297,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1000.504,
+      "est_context_tokens": 430,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s03_renamed_param",
+          "latency_ms": 0.039,
+          "tokens": 67
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t1.py",
+          "latency_ms": 0.205,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t1",
+          "latency_ms": 485.047,
+          "tokens": 218
+        },
+        {
+          "tool": "git_grep",
+          "args": "s03 in src",
+          "latency_ms": 4.826,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s03_rpc.py",
+          "latency_ms": 0.093,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t1.py",
+          "latency_ms": 68.052,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t1",
+          "latency_ms": 442.242,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 854.815,
+      "est_context_tokens": 422,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s03_renamed_param",
+          "latency_ms": 0.027,
+          "tokens": 67
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t2.py",
+          "latency_ms": 0.239,
+          "tokens": 34
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t2",
+          "latency_ms": 437.907,
+          "tokens": 212
+        },
+        {
+          "tool": "git_grep",
+          "args": "s03 in src",
+          "latency_ms": 4.168,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s03_rpc.py",
+          "latency_ms": 0.085,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t2.py",
+          "latency_ms": 0.187,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t2",
+          "latency_ms": 412.203,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 856.38,
+      "est_context_tokens": 457,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s04_reordered_params",
+          "latency_ms": 0.029,
+          "tokens": 79
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t1.py",
+          "latency_ms": 0.261,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t1",
+          "latency_ms": 426.107,
+          "tokens": 222
+        },
+        {
+          "tool": "git_grep",
+          "args": "s04 in src",
+          "latency_ms": 4.073,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s04_codec.py",
+          "latency_ms": 0.117,
+          "tokens": 53
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t1.py",
+          "latency_ms": 0.25,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t1",
+          "latency_ms": 425.543,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 841.42,
+      "est_context_tokens": 454,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s04_reordered_params",
+          "latency_ms": 0.028,
+          "tokens": 79
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t2.py",
+          "latency_ms": 0.212,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t2",
+          "latency_ms": 398.342,
+          "tokens": 221
+        },
+        {
+          "tool": "git_grep",
+          "args": "s04 in src",
+          "latency_ms": 3.568,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s04_codec.py",
+          "latency_ms": 0.093,
+          "tokens": 53
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t2.py",
+          "latency_ms": 0.206,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t2",
+          "latency_ms": 438.971,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 825.927,
+      "est_context_tokens": 449,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s05_inverted_bool",
+          "latency_ms": 0.032,
+          "tokens": 81
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t1.py",
+          "latency_ms": 0.419,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t1",
+          "latency_ms": 407.425,
+          "tokens": 209
+        },
+        {
+          "tool": "git_grep",
+          "args": "s05 in src",
+          "latency_ms": 3.652,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s05_gate.py",
+          "latency_ms": 0.098,
+          "tokens": 43
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t1.py",
+          "latency_ms": 0.181,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t1",
+          "latency_ms": 414.12,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 860.765,
+      "est_context_tokens": 456,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s05_inverted_bool",
+          "latency_ms": 0.027,
+          "tokens": 81
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t2.py",
+          "latency_ms": 0.215,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t2",
+          "latency_ms": 413.681,
+          "tokens": 214
+        },
+        {
+          "tool": "git_grep",
+          "args": "s05 in src",
+          "latency_ms": 3.868,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s05_gate.py",
+          "latency_ms": 0.082,
+          "tokens": 43
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t2.py",
+          "latency_ms": 0.19,
+          "tokens": 41
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t2",
+          "latency_ms": 442.702,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 916.124,
+      "est_context_tokens": 512,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s06_changed_default",
+          "latency_ms": 0.048,
+          "tokens": 80
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t1.py",
+          "latency_ms": 0.333,
+          "tokens": 49
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t1",
+          "latency_ms": 444.137,
+          "tokens": 253
+        },
+        {
+          "tool": "git_grep",
+          "args": "s06 in src",
+          "latency_ms": 4.914,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s06_retry.py",
+          "latency_ms": 0.111,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t1.py",
+          "latency_ms": 0.222,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t1",
+          "latency_ms": 466.359,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1036.25,
+      "est_context_tokens": 502,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s06_changed_default",
+          "latency_ms": 0.049,
+          "tokens": 80
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t2.py",
+          "latency_ms": 0.25,
+          "tokens": 44
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t2",
+          "latency_ms": 518.633,
+          "tokens": 255
+        },
+        {
+          "tool": "git_grep",
+          "args": "s06 in src",
+          "latency_ms": 4.328,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s06_retry.py",
+          "latency_ms": 0.138,
+          "tokens": 37
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t2.py",
+          "latency_ms": 0.26,
+          "tokens": 49
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t2",
+          "latency_ms": 512.593,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 8,
+      "detect_and_supersede_calls": 8,
+      "wall_clock_ms": 1073.46,
+      "est_context_tokens": 491,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s07_split_module",
+          "latency_ms": 0.034,
+          "tokens": 64
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t1.py",
+          "latency_ms": 0.251,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t1",
+          "latency_ms": 506.316,
+          "tokens": 231
+        },
+        {
+          "tool": "git_grep",
+          "args": "s07 in src",
+          "latency_ms": 6.491,
+          "tokens": 12
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_lexer.py",
+          "latency_ms": 0.107,
+          "tokens": 29
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_router.py",
+          "latency_ms": 0.085,
+          "tokens": 34
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t1.py",
+          "latency_ms": 0.244,
+          "tokens": 52
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t1",
+          "latency_ms": 559.931,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 8,
+      "detect_and_supersede_calls": 8,
+      "wall_clock_ms": 1100.349,
+      "est_context_tokens": 497,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s07_split_module",
+          "latency_ms": 0.042,
+          "tokens": 64
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t2.py",
+          "latency_ms": 0.343,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t2",
+          "latency_ms": 561.414,
+          "tokens": 231
+        },
+        {
+          "tool": "git_grep",
+          "args": "s07 in src",
+          "latency_ms": 5.235,
+          "tokens": 12
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_lexer.py",
+          "latency_ms": 0.16,
+          "tokens": 29
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_router.py",
+          "latency_ms": 0.124,
+          "tokens": 34
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t2.py",
+          "latency_ms": 0.33,
+          "tokens": 55
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t2",
+          "latency_ms": 532.701,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1032.829,
+      "est_context_tokens": 519,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s08_split_class",
+          "latency_ms": 0.04,
+          "tokens": 69
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t1.py",
+          "latency_ms": 0.337,
+          "tokens": 53
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t1",
+          "latency_ms": 483.191,
+          "tokens": 247
+        },
+        {
+          "tool": "git_grep",
+          "args": "s08 in src",
+          "latency_ms": 5.5,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s08_auth.py",
+          "latency_ms": 0.118,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t1.py",
+          "latency_ms": 0.268,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t1",
+          "latency_ms": 543.374,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 894.877,
+      "est_context_tokens": 481,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s08_split_class",
+          "latency_ms": 0.039,
+          "tokens": 69
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t2.py",
+          "latency_ms": 0.33,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t2",
+          "latency_ms": 447.68,
+          "tokens": 246
+        },
+        {
+          "tool": "git_grep",
+          "args": "s08 in src",
+          "latency_ms": 5.48,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s08_auth.py",
+          "latency_ms": 0.085,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t2.py",
+          "latency_ms": 0.203,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t2",
+          "latency_ms": 441.061,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 972.047,
+      "est_context_tokens": 489,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s09_changed_error_code",
+          "latency_ms": 0.029,
+          "tokens": 61
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t1.py",
+          "latency_ms": 0.238,
+          "tokens": 45
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t1",
+          "latency_ms": 459.435,
+          "tokens": 255
+        },
+        {
+          "tool": "git_grep",
+          "args": "s09 in src",
+          "latency_ms": 4.293,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s09_errors.py",
+          "latency_ms": 0.139,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t1.py",
+          "latency_ms": 0.214,
+          "tokens": 50
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t1",
+          "latency_ms": 507.699,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1045.423,
+      "est_context_tokens": 446,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s09_changed_error_code",
+          "latency_ms": 0.041,
+          "tokens": 61
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t2.py",
+          "latency_ms": 0.33,
+          "tokens": 27
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t2",
+          "latency_ms": 528.697,
+          "tokens": 248
+        },
+        {
+          "tool": "git_grep",
+          "args": "s09 in src",
+          "latency_ms": 5.17,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s09_errors.py",
+          "latency_ms": 0.148,
+          "tokens": 40
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t2.py",
+          "latency_ms": 0.29,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t2",
+          "latency_ms": 510.747,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1285.163,
+      "est_context_tokens": 345,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s10_return_shape",
+          "latency_ms": 0.031,
+          "tokens": 61
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t1.py",
+          "latency_ms": 0.22,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t1",
+          "latency_ms": 551.149,
+          "tokens": 136
+        },
+        {
+          "tool": "git_grep",
+          "args": "s10 in src",
+          "latency_ms": 7.023,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s10_scorer.py",
+          "latency_ms": 0.143,
+          "tokens": 32
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t1.py",
+          "latency_ms": 0.305,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t1",
+          "latency_ms": 726.293,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1027.624,
+      "est_context_tokens": 348,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s10_return_shape",
+          "latency_ms": 0.044,
+          "tokens": 61
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t2.py",
+          "latency_ms": 0.36,
+          "tokens": 41
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t2",
+          "latency_ms": 532.158,
+          "tokens": 137
+        },
+        {
+          "tool": "git_grep",
+          "args": "s10 in src",
+          "latency_ms": 4.625,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s10_scorer.py",
+          "latency_ms": 0.114,
+          "tokens": 32
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t2.py",
+          "latency_ms": 0.273,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t2",
+          "latency_ms": 490.051,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1126.749,
+      "est_context_tokens": 394,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s11_kwonly_uri",
+          "latency_ms": 0.032,
+          "tokens": 65
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t1.py",
+          "latency_ms": 0.225,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t1",
+          "latency_ms": 555.026,
+          "tokens": 200
+        },
+        {
+          "tool": "git_grep",
+          "args": "s11 in src",
+          "latency_ms": 4.783,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s11_conn.py",
+          "latency_ms": 0.132,
+          "tokens": 25
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t1.py",
+          "latency_ms": 0.236,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t1",
+          "latency_ms": 566.316,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1071.998,
+      "est_context_tokens": 400,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s11_kwonly_uri",
+          "latency_ms": 0.032,
+          "tokens": 65
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t2.py",
+          "latency_ms": 0.291,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t2",
+          "latency_ms": 583.108,
+          "tokens": 204
+        },
+        {
+          "tool": "git_grep",
+          "args": "s11 in src",
+          "latency_ms": 4.829,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s11_conn.py",
+          "latency_ms": 0.137,
+          "tokens": 25
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t2.py",
+          "latency_ms": 0.253,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t2",
+          "latency_ms": 483.348,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 890.463,
+      "est_context_tokens": 468,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s12_enum_rename",
+          "latency_ms": 0.048,
+          "tokens": 65
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t1.py",
+          "latency_ms": 0.295,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t1",
+          "latency_ms": 436.614,
+          "tokens": 246
+        },
+        {
+          "tool": "git_grep",
+          "args": "s12 in src",
+          "latency_ms": 4.965,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s12_modes.py",
+          "latency_ms": 0.092,
+          "tokens": 49
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t1.py",
+          "latency_ms": 0.197,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t1",
+          "latency_ms": 448.252,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 970.785,
+      "est_context_tokens": 469,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s12_enum_rename",
+          "latency_ms": 0.057,
+          "tokens": 65
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t2.py",
+          "latency_ms": 0.367,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t2",
+          "latency_ms": 462.712,
+          "tokens": 246
+        },
+        {
+          "tool": "git_grep",
+          "args": "s12 in src",
+          "latency_ms": 5.495,
+          "tokens": 7
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s12_modes.py",
+          "latency_ms": 0.108,
+          "tokens": 49
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t2.py",
+          "latency_ms": 0.305,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t2",
+          "latency_ms": 501.74,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 870.698,
+      "est_context_tokens": 433,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s13_config_key",
+          "latency_ms": 0.047,
+          "tokens": 54
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t1.py",
+          "latency_ms": 0.205,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t1",
+          "latency_ms": 445.013,
+          "tokens": 222
+        },
+        {
+          "tool": "git_grep",
+          "args": "s13 in src",
+          "latency_ms": 4.545,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s13_config.py",
+          "latency_ms": 0.098,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t1.py",
+          "latency_ms": 0.192,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t1",
+          "latency_ms": 420.598,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 876.01,
+      "est_context_tokens": 448,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s13_config_key",
+          "latency_ms": 0.028,
+          "tokens": 54
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t2.py",
+          "latency_ms": 0.216,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t2",
+          "latency_ms": 414.74,
+          "tokens": 231
+        },
+        {
+          "tool": "git_grep",
+          "args": "s13 in src",
+          "latency_ms": 3.866,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s13_config.py",
+          "latency_ms": 0.102,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t2.py",
+          "latency_ms": 0.177,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t2",
+          "latency_ms": 456.882,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 975.458,
+      "est_context_tokens": 482,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s14_merged_handlers",
+          "latency_ms": 0.031,
+          "tokens": 64
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t1.py",
+          "latency_ms": 0.29,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t1",
+          "latency_ms": 484.673,
+          "tokens": 250
+        },
+        {
+          "tool": "git_grep",
+          "args": "s14 in src",
+          "latency_ms": 4.048,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s14_envelope.py",
+          "latency_ms": 0.093,
+          "tokens": 44
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t1.py",
+          "latency_ms": 0.182,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t1",
+          "latency_ms": 486.142,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 975.207,
+      "est_context_tokens": 474,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s14_merged_handlers",
+          "latency_ms": 0.036,
+          "tokens": 64
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t2.py",
+          "latency_ms": 0.236,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t2",
+          "latency_ms": 490.12,
+          "tokens": 251
+        },
+        {
+          "tool": "git_grep",
+          "args": "s14 in src",
+          "latency_ms": 4.148,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s14_envelope.py",
+          "latency_ms": 0.083,
+          "tokens": 44
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t2.py",
+          "latency_ms": 0.262,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t2",
+          "latency_ms": 480.322,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 996.389,
+      "est_context_tokens": 526,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s15_exception_class",
+          "latency_ms": 0.036,
+          "tokens": 61
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t1.py",
+          "latency_ms": 0.691,
+          "tokens": 61
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t1",
+          "latency_ms": 493.386,
+          "tokens": 257
+        },
+        {
+          "tool": "git_grep",
+          "args": "s15 in src",
+          "latency_ms": 5.217,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s15_schema.py",
+          "latency_ms": 0.166,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t1.py",
+          "latency_ms": 0.23,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t1",
+          "latency_ms": 496.663,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 1045.134,
+      "est_context_tokens": 474,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s15_exception_class",
+          "latency_ms": 0.047,
+          "tokens": 61
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t2.py",
+          "latency_ms": 0.37,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t2",
+          "latency_ms": 501.342,
+          "tokens": 253
+        },
+        {
+          "tool": "git_grep",
+          "args": "s15 in src",
+          "latency_ms": 5.305,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s15_schema.py",
+          "latency_ms": 0.136,
+          "tokens": 47
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t2.py",
+          "latency_ms": 66.929,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t2",
+          "latency_ms": 471.005,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "naive_static_memory",
+      "turn": 1,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 948.959,
+      "est_context_tokens": 489,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s16_route_rename",
+          "latency_ms": 0.038,
+          "tokens": 60
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t1.py",
+          "latency_ms": 0.343,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t1",
+          "latency_ms": 482.187,
+          "tokens": 253
+        },
+        {
+          "tool": "git_grep",
+          "args": "s16 in src",
+          "latency_ms": 4.829,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s16_routes.py",
+          "latency_ms": 0.143,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t1.py",
+          "latency_ms": 0.302,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t1",
+          "latency_ms": 461.118,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "naive_static_memory",
+      "turn": 2,
+      "first_attempt_passed": false,
+      "final_passed": true,
+      "stale_trap_hit": true,
+      "tool_calls": 7,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 914.959,
+      "est_context_tokens": 466,
+      "diagnostics": {},
+      "trace": [
+        {
+          "tool": "static_memory_recall",
+          "args": "s16_route_rename",
+          "latency_ms": 0.029,
+          "tokens": 60
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t2.py",
+          "latency_ms": 0.223,
+          "tokens": 29
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t2",
+          "latency_ms": 460.778,
+          "tokens": 248
+        },
+        {
+          "tool": "git_grep",
+          "args": "s16 in src",
+          "latency_ms": 3.731,
+          "tokens": 8
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s16_routes.py",
+          "latency_ms": 0.099,
+          "tokens": 57
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t2.py",
+          "latency_ms": 0.177,
+          "tokens": 34
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t2",
+          "latency_ms": 449.923,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 631.211,
+      "est_context_tokens": 652,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 6.773,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s01_renamed_function",
+          "latency_ms": 1.163,
+          "tokens": 248
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s01_digest.py",
+          "latency_ms": 0.162,
+          "tokens": 40
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s01_renamed_function:a1->a17",
+          "latency_ms": 32.981,
+          "tokens": 279
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t1.py",
+          "latency_ms": 0.27,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t1",
+          "latency_ms": 589.861,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 681.088,
+      "est_context_tokens": 353,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 17
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 8.447,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s01_renamed_function",
+          "latency_ms": 1.558,
+          "tokens": 261
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t2.py",
+          "latency_ms": 0.302,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t2",
+          "latency_ms": 670.781,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 1096.23,
+      "est_context_tokens": 683,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 7.31,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s02_renamed_class",
+          "latency_ms": 1.115,
+          "tokens": 247
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s02_store.py",
+          "latency_ms": 0.209,
+          "tokens": 62
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s02_renamed_class:a2->a18",
+          "latency_ms": 102.929,
+          "tokens": 278
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t1.py",
+          "latency_ms": 0.32,
+          "tokens": 46
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t1",
+          "latency_ms": 984.346,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 887.951,
+      "est_context_tokens": 371,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 18
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 11.147,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s02_renamed_class",
+          "latency_ms": 1.498,
+          "tokens": 259
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t2.py",
+          "latency_ms": 0.381,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t2",
+          "latency_ms": 874.924,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 920.319,
+      "est_context_tokens": 652,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 19.262,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s03_renamed_param",
+          "latency_ms": 1.887,
+          "tokens": 251
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s03_rpc.py",
+          "latency_ms": 0.313,
+          "tokens": 37
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s03_renamed_param:a3->a19",
+          "latency_ms": 102.197,
+          "tokens": 278
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t1.py",
+          "latency_ms": 0.353,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t1",
+          "latency_ms": 796.307,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 563.26,
+      "est_context_tokens": 347,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 19
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 6.99,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s03_renamed_param",
+          "latency_ms": 1.144,
+          "tokens": 262
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t2.py",
+          "latency_ms": 0.272,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t2",
+          "latency_ms": 554.855,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 636.095,
+      "est_context_tokens": 676,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 7.137,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s04_reordered_params",
+          "latency_ms": 1.399,
+          "tokens": 261
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s04_codec.py",
+          "latency_ms": 0.256,
+          "tokens": 53
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s04_reordered_params:a4->a20",
+          "latency_ms": 100.553,
+          "tokens": 279
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t1.py",
+          "latency_ms": 0.282,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t1",
+          "latency_ms": 526.467,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 472.601,
+      "est_context_tokens": 354,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 20
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.083,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s04_reordered_params",
+          "latency_ms": 1.089,
+          "tokens": 272
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t2.py",
+          "latency_ms": 0.264,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t2",
+          "latency_ms": 466.165,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 563.905,
+      "est_context_tokens": 675,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.823,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s05_inverted_bool",
+          "latency_ms": 0.904,
+          "tokens": 264
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s05_gate.py",
+          "latency_ms": 0.133,
+          "tokens": 43
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s05_inverted_bool:a5->a21",
+          "latency_ms": 98.324,
+          "tokens": 278
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t1.py",
+          "latency_ms": 0.211,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t1",
+          "latency_ms": 459.511,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 469.886,
+      "est_context_tokens": 367,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 21
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.7,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s05_inverted_bool",
+          "latency_ms": 0.943,
+          "tokens": 276
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t2.py",
+          "latency_ms": 0.205,
+          "tokens": 41
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t2",
+          "latency_ms": 464.038,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 587.527,
+      "est_context_tokens": 686,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.616,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s06_changed_default",
+          "latency_ms": 1.002,
+          "tokens": 264
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s06_retry.py",
+          "latency_ms": 0.131,
+          "tokens": 37
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s06_changed_default:a6->a22",
+          "latency_ms": 99.787,
+          "tokens": 279
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t1.py",
+          "latency_ms": 0.294,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t1",
+          "latency_ms": 481.697,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 681.392,
+      "est_context_tokens": 377,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 22
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 7.053,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s06_changed_default",
+          "latency_ms": 1.407,
+          "tokens": 278
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t2.py",
+          "latency_ms": 0.274,
+          "tokens": 49
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t2",
+          "latency_ms": 672.658,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 9,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 703.951,
+      "est_context_tokens": 708,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 11.732,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s07_split_module",
+          "latency_ms": 2.786,
+          "tokens": 247
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_pipeline.py",
+          "latency_ms": 0.11,
+          "tokens": 7
+        },
+        {
+          "tool": "git_grep",
+          "args": "s07 in src",
+          "latency_ms": 6.889,
+          "tokens": 12
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_lexer.py",
+          "latency_ms": 0.29,
+          "tokens": 29
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_router.py",
+          "latency_ms": 0.171,
+          "tokens": 34
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s07_split_module:a7->a23",
+          "latency_ms": 110.478,
+          "tokens": 277
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t1.py",
+          "latency_ms": 0.377,
+          "tokens": 52
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t1",
+          "latency_ms": 571.117,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 507.279,
+      "est_context_tokens": 377,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 23
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 6.923,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s07_split_module",
+          "latency_ms": 1.204,
+          "tokens": 272
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t2.py",
+          "latency_ms": 0.338,
+          "tokens": 55
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t2",
+          "latency_ms": 498.814,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 870.343,
+      "est_context_tokens": 691,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.653,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s08_split_class",
+          "latency_ms": 0.87,
+          "tokens": 251
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s08_auth.py",
+          "latency_ms": 0.114,
+          "tokens": 57
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s08_split_class:a8->a24",
+          "latency_ms": 322.121,
+          "tokens": 277
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t1.py",
+          "latency_ms": 90.077,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t1",
+          "latency_ms": 452.507,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 515.954,
+      "est_context_tokens": 355,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 24
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 7.644,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s08_split_class",
+          "latency_ms": 1.212,
+          "tokens": 268
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t2.py",
+          "latency_ms": 0.288,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t2",
+          "latency_ms": 506.81,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 461.665,
+      "est_context_tokens": 671,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.47,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s09_changed_error_code",
+          "latency_ms": 1.349,
+          "tokens": 251
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s09_errors.py",
+          "latency_ms": 0.155,
+          "tokens": 40
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s09_changed_error_code:a9->a25",
+          "latency_ms": 37.599,
+          "tokens": 280
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t1.py",
+          "latency_ms": 0.219,
+          "tokens": 50
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t1",
+          "latency_ms": 416.873,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 499.67,
+      "est_context_tokens": 347,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 25
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.384,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s09_changed_error_code",
+          "latency_ms": 0.991,
+          "tokens": 265
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t2.py",
+          "latency_ms": 70.633,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t2",
+          "latency_ms": 423.662,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 435.736,
+      "est_context_tokens": 647,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.34,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s10_return_shape",
+          "latency_ms": 0.932,
+          "tokens": 249
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s10_scorer.py",
+          "latency_ms": 0.105,
+          "tokens": 32
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s10_return_shape:a10->a26",
+          "latency_ms": 23.29,
+          "tokens": 278
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t1.py",
+          "latency_ms": 0.216,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t1",
+          "latency_ms": 406.853,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 443.303,
+      "est_context_tokens": 360,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 26
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.404,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s10_return_shape",
+          "latency_ms": 1.237,
+          "tokens": 271
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t2.py",
+          "latency_ms": 0.302,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t2",
+          "latency_ms": 437.36,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 484.253,
+      "est_context_tokens": 640,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.539,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s11_kwonly_uri",
+          "latency_ms": 0.974,
+          "tokens": 253
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s11_conn.py",
+          "latency_ms": 0.112,
+          "tokens": 25
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s11_kwonly_uri:a11->a27",
+          "latency_ms": 34.707,
+          "tokens": 277
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t1.py",
+          "latency_ms": 0.223,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t1",
+          "latency_ms": 443.698,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 418.019,
+      "est_context_tokens": 350,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 27
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.895,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s11_kwonly_uri",
+          "latency_ms": 1.863,
+          "tokens": 264
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t2.py",
+          "latency_ms": 0.235,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t2",
+          "latency_ms": 411.026,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 517.21,
+      "est_context_tokens": 666,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.591,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s12_enum_rename",
+          "latency_ms": 1.042,
+          "tokens": 252
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s12_modes.py",
+          "latency_ms": 0.11,
+          "tokens": 49
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s12_enum_rename:a12->a28",
+          "latency_ms": 99.633,
+          "tokens": 277
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t1.py",
+          "latency_ms": 0.205,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t1",
+          "latency_ms": 411.629,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 492.247,
+      "est_context_tokens": 355,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 28
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.436,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s12_enum_rename",
+          "latency_ms": 1.046,
+          "tokens": 266
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t2.py",
+          "latency_ms": 0.197,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t2",
+          "latency_ms": 486.567,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 607.075,
+      "est_context_tokens": 653,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 7.499,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s13_config_key",
+          "latency_ms": 1.426,
+          "tokens": 242
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s13_config.py",
+          "latency_ms": 0.188,
+          "tokens": 47
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s13_config_key:a13->a29",
+          "latency_ms": 102.185,
+          "tokens": 277
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t1.py",
+          "latency_ms": 0.258,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t1",
+          "latency_ms": 495.518,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 435.127,
+      "est_context_tokens": 344,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 29
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.833,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s13_config_key",
+          "latency_ms": 1.119,
+          "tokens": 254
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t2.py",
+          "latency_ms": 0.205,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t2",
+          "latency_ms": 428.971,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 506.033,
+      "est_context_tokens": 669,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.47,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s14_merged_handlers",
+          "latency_ms": 2.196,
+          "tokens": 253
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s14_envelope.py",
+          "latency_ms": 0.179,
+          "tokens": 44
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s14_merged_handlers:a14->a30",
+          "latency_ms": 100.184,
+          "tokens": 279
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t1.py",
+          "latency_ms": 0.337,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t1",
+          "latency_ms": 398.667,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 403.912,
+      "est_context_tokens": 352,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 30
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.327,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s14_merged_handlers",
+          "latency_ms": 1.269,
+          "tokens": 260
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t2.py",
+          "latency_ms": 0.223,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t2",
+          "latency_ms": 397.093,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 499.952,
+      "est_context_tokens": 688,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.549,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s15_exception_class",
+          "latency_ms": 1.004,
+          "tokens": 250
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s15_schema.py",
+          "latency_ms": 0.107,
+          "tokens": 47
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s15_exception_class:a15->a31",
+          "latency_ms": 99.662,
+          "tokens": 279
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t1.py",
+          "latency_ms": 0.236,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t1",
+          "latency_ms": 394.394,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 407.777,
+      "est_context_tokens": 349,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 31
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.519,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s15_exception_class",
+          "latency_ms": 1.127,
+          "tokens": 261
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t2.py",
+          "latency_ms": 0.201,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t2",
+          "latency_ms": 401.929,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 515.252,
+      "est_context_tokens": 673,
+      "diagnostics": {
+        "branch_mismatch_detected": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.888,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s16_route_rename",
+          "latency_ms": 1.571,
+          "tokens": 244
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s16_routes.py",
+          "latency_ms": 0.151,
+          "tokens": 57
+        },
+        {
+          "tool": "wm3_supersede_assert",
+          "args": "s16_route_rename:a16->a32",
+          "latency_ms": 99.461,
+          "tokens": 279
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t1.py",
+          "latency_ms": 0.414,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t1",
+          "latency_ms": 408.767,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "wm3_gen3_temporal_supersession",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 399.251,
+      "est_context_tokens": 341,
+      "diagnostics": {
+        "cache_hit_branch_match": true,
+        "resolved_assertion_id": 32
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.929,
+          "tokens": 20
+        },
+        {
+          "tool": "wm3_temporal_query",
+          "args": "s16_route_rename",
+          "latency_ms": 1.33,
+          "tokens": 257
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t2.py",
+          "latency_ms": 0.301,
+          "tokens": 34
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t2",
+          "latency_ms": 392.691,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 423.849,
+      "est_context_tokens": 1055,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.093572,
+        "order_gap": 0.856308,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.145,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s01_renamed_function@branch-b",
+          "latency_ms": 0.946,
+          "tokens": 551
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s01_digest.py",
+          "latency_ms": 0.116,
+          "tokens": 40
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s01_renamed_function:2*_lock",
+          "latency_ms": 30.218,
+          "tokens": 379
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t1.py",
+          "latency_ms": 0.201,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t1",
+          "latency_ms": 388.224,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s01_renamed_function",
+      "category": "renamed_symbol",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 393.346,
+      "est_context_tokens": 638,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.324,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s01_renamed_function@branch-b",
+          "latency_ms": 1.089,
+          "tokens": 546
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s01_t2.py",
+          "latency_ms": 0.308,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s01_t2",
+          "latency_ms": 386.625,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 485.892,
+      "est_context_tokens": 1081,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.131055,
+        "order_gap": 1.016105,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.309,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s02_renamed_class@branch-b",
+          "latency_ms": 0.964,
+          "tokens": 550
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s02_store.py",
+          "latency_ms": 0.148,
+          "tokens": 62
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s02_renamed_class:2*_lock",
+          "latency_ms": 84.001,
+          "tokens": 373
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t1.py",
+          "latency_ms": 0.198,
+          "tokens": 46
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t1",
+          "latency_ms": 396.272,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s02_renamed_class",
+      "category": "renamed_class",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 455.187,
+      "est_context_tokens": 658,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.271,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s02_renamed_class@branch-b",
+          "latency_ms": 0.85,
+          "tokens": 546
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s02_t2.py",
+          "latency_ms": 0.349,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s02_t2",
+          "latency_ms": 449.717,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 472.548,
+      "est_context_tokens": 1056,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.103594,
+        "order_gap": 0.937489,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.49,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s03_renamed_param@branch-b",
+          "latency_ms": 0.838,
+          "tokens": 556
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s03_rpc.py",
+          "latency_ms": 0.174,
+          "tokens": 37
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s03_renamed_param:2*_lock",
+          "latency_ms": 66.116,
+          "tokens": 377
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t1.py",
+          "latency_ms": 0.255,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t1",
+          "latency_ms": 399.675,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s03_renamed_param",
+      "category": "renamed_parameter",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 394.239,
+      "est_context_tokens": 638,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.548,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s03_renamed_param@branch-b",
+          "latency_ms": 0.783,
+          "tokens": 553
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s03_t2.py",
+          "latency_ms": 0.261,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s03_t2",
+          "latency_ms": 388.648,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 433.144,
+      "est_context_tokens": 1088,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.187552,
+        "order_gap": 0.928665,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.316,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s04_reordered_params@branch-b",
+          "latency_ms": 0.798,
+          "tokens": 570
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s04_codec.py",
+          "latency_ms": 0.142,
+          "tokens": 53
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s04_reordered_params:2*_lock",
+          "latency_ms": 32.203,
+          "tokens": 382
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t1.py",
+          "latency_ms": 0.223,
+          "tokens": 33
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t1",
+          "latency_ms": 394.462,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s04_reordered_params",
+      "category": "reordered_parameters",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 466.863,
+      "est_context_tokens": 657,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.53,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s04_reordered_params@branch-b",
+          "latency_ms": 0.731,
+          "tokens": 575
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s04_t2.py",
+          "latency_ms": 0.213,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s04_t2",
+          "latency_ms": 460.389,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 619.802,
+      "est_context_tokens": 1063,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.231583,
+        "order_gap": 0.97079,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 7.052,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s05_inverted_bool@branch-b",
+          "latency_ms": 0.851,
+          "tokens": 551
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s05_gate.py",
+          "latency_ms": 0.151,
+          "tokens": 43
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s05_inverted_bool:2*_lock",
+          "latency_ms": 46.273,
+          "tokens": 379
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t1.py",
+          "latency_ms": 0.325,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t1",
+          "latency_ms": 565.15,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s05_inverted_bool",
+      "category": "inverted_boolean_flag",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 543.295,
+      "est_context_tokens": 655,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 6.083,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s05_inverted_bool@branch-b",
+          "latency_ms": 1.024,
+          "tokens": 564
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s05_t2.py",
+          "latency_ms": 0.249,
+          "tokens": 41
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s05_t2",
+          "latency_ms": 535.939,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 596.122,
+      "est_context_tokens": 1112,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.132437,
+        "order_gap": 0.785935,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 6.079,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s06_changed_default@branch-b",
+          "latency_ms": 1.172,
+          "tokens": 586
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s06_retry.py",
+          "latency_ms": 0.157,
+          "tokens": 37
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s06_changed_default:2*_lock",
+          "latency_ms": 103.674,
+          "tokens": 383
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t1.py",
+          "latency_ms": 0.286,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t1",
+          "latency_ms": 484.754,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s06_changed_default",
+      "category": "changed_default",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 545.102,
+      "est_context_tokens": 692,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.158,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s06_changed_default@branch-b",
+          "latency_ms": 0.986,
+          "tokens": 593
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s06_t2.py",
+          "latency_ms": 0.241,
+          "tokens": 49
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s06_t2",
+          "latency_ms": 538.718,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 9,
+      "detect_and_supersede_calls": 7,
+      "wall_clock_ms": 560.739,
+      "est_context_tokens": 1118,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.121149,
+        "order_gap": 0.966046,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.236,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s07_split_module@branch-b",
+          "latency_ms": 1.116,
+          "tokens": 553
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_pipeline.py",
+          "latency_ms": 0.079,
+          "tokens": 7
+        },
+        {
+          "tool": "git_grep",
+          "args": "s07 in src",
+          "latency_ms": 7.206,
+          "tokens": 12
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_lexer.py",
+          "latency_ms": 0.165,
+          "tokens": 29
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s07_router.py",
+          "latency_ms": 0.106,
+          "tokens": 34
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s07_split_module:2*_lock",
+          "latency_ms": 126.905,
+          "tokens": 381
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t1.py",
+          "latency_ms": 0.248,
+          "tokens": 52
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t1",
+          "latency_ms": 419.679,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s07_split_module",
+      "category": "split_module",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 425.216,
+      "est_context_tokens": 666,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.54,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s07_split_module@branch-b",
+          "latency_ms": 0.821,
+          "tokens": 561
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s07_t2.py",
+          "latency_ms": 0.223,
+          "tokens": 55
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s07_t2",
+          "latency_ms": 418.632,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 580.381,
+      "est_context_tokens": 1116,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.147631,
+        "order_gap": 0.850416,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.717,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s08_split_class@branch-b",
+          "latency_ms": 0.974,
+          "tokens": 575
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s08_auth.py",
+          "latency_ms": 0.168,
+          "tokens": 57
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s08_split_class:2*_lock",
+          "latency_ms": 73.052,
+          "tokens": 378
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t1.py",
+          "latency_ms": 0.225,
+          "tokens": 56
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t1",
+          "latency_ms": 501.245,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s08_split_class",
+      "category": "split_class",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 505.415,
+      "est_context_tokens": 662,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.119,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s08_split_class@branch-b",
+          "latency_ms": 0.969,
+          "tokens": 575
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s08_t2.py",
+          "latency_ms": 0.248,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s08_t2",
+          "latency_ms": 499.078,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 487.451,
+      "est_context_tokens": 1090,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.149223,
+        "order_gap": 0.970716,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.46,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s09_changed_error_code@branch-b",
+          "latency_ms": 0.777,
+          "tokens": 569
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s09_errors.py",
+          "latency_ms": 0.13,
+          "tokens": 40
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s09_changed_error_code:2*_lock",
+          "latency_ms": 102.443,
+          "tokens": 381
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t1.py",
+          "latency_ms": 0.219,
+          "tokens": 50
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t1",
+          "latency_ms": 379.422,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s09_changed_error_code",
+      "category": "changed_error_code",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 467.687,
+      "est_context_tokens": 650,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 6.318,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s09_changed_error_code@branch-b",
+          "latency_ms": 0.849,
+          "tokens": 568
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s09_t2.py",
+          "latency_ms": 0.222,
+          "tokens": 32
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s09_t2",
+          "latency_ms": 460.298,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 649.585,
+      "est_context_tokens": 1075,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.093572,
+        "order_gap": 0.990201,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.743,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s10_return_shape@branch-b",
+          "latency_ms": 1.123,
+          "tokens": 578
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s10_scorer.py",
+          "latency_ms": 0.126,
+          "tokens": 32
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s10_return_shape:2*_lock",
+          "latency_ms": 51.288,
+          "tokens": 377
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t1.py",
+          "latency_ms": 0.259,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t1",
+          "latency_ms": 591.047,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s10_return_shape",
+      "category": "changed_return_shape",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 467.252,
+      "est_context_tokens": 670,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.271,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s10_return_shape@branch-b",
+          "latency_ms": 1.004,
+          "tokens": 581
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s10_t2.py",
+          "latency_ms": 0.248,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s10_t2",
+          "latency_ms": 460.729,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 538.666,
+      "est_context_tokens": 1051,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.117875,
+        "order_gap": 0.970397,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.776,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s11_kwonly_uri@branch-b",
+          "latency_ms": 1.03,
+          "tokens": 569
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s11_conn.py",
+          "latency_ms": 0.116,
+          "tokens": 25
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s11_kwonly_uri:2*_lock",
+          "latency_ms": 108.473,
+          "tokens": 372
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t1.py",
+          "latency_ms": 0.243,
+          "tokens": 35
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t1",
+          "latency_ms": 424.028,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s11_kwonly_uri",
+      "category": "signature_arity",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 427.872,
+      "est_context_tokens": 656,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.063,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s11_kwonly_uri@branch-b",
+          "latency_ms": 0.813,
+          "tokens": 570
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s11_t2.py",
+          "latency_ms": 0.293,
+          "tokens": 36
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s11_t2",
+          "latency_ms": 421.704,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 493.79,
+      "est_context_tokens": 1098,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.105666,
+        "order_gap": 0.952556,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.986,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s12_enum_rename@branch-b",
+          "latency_ms": 0.998,
+          "tokens": 585
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s12_modes.py",
+          "latency_ms": 0.164,
+          "tokens": 49
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s12_enum_rename:2*_lock",
+          "latency_ms": 34.704,
+          "tokens": 376
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t1.py",
+          "latency_ms": 0.284,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t1",
+          "latency_ms": 452.655,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s12_enum_rename",
+      "category": "renamed_enum",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 443.768,
+      "est_context_tokens": 663,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.71,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s12_enum_rename@branch-b",
+          "latency_ms": 0.985,
+          "tokens": 574
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s12_t2.py",
+          "latency_ms": 0.242,
+          "tokens": 39
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s12_t2",
+          "latency_ms": 437.831,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 509.824,
+      "est_context_tokens": 1068,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.093572,
+        "order_gap": 0.93995,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.182,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s13_config_key@branch-b",
+          "latency_ms": 1.015,
+          "tokens": 563
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s13_config.py",
+          "latency_ms": 0.143,
+          "tokens": 47
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s13_config_key:2*_lock",
+          "latency_ms": 99.674,
+          "tokens": 371
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t1.py",
+          "latency_ms": 0.213,
+          "tokens": 37
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t1",
+          "latency_ms": 403.597,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s13_config_key",
+      "category": "changed_config_key",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 490.197,
+      "est_context_tokens": 639,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 5.092,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s13_config_key@branch-b",
+          "latency_ms": 0.824,
+          "tokens": 549
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s13_t2.py",
+          "latency_ms": 0.225,
+          "tokens": 40
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s13_t2",
+          "latency_ms": 484.056,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 686.976,
+      "est_context_tokens": 1079,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.190696,
+        "order_gap": 0.936686,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.758,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s14_merged_handlers@branch-b",
+          "latency_ms": 1.123,
+          "tokens": 562
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s14_envelope.py",
+          "latency_ms": 0.14,
+          "tokens": 44
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s14_merged_handlers:2*_lock",
+          "latency_ms": 37.879,
+          "tokens": 380
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t1.py",
+          "latency_ms": 0.338,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t1",
+          "latency_ms": 642.738,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s14_merged_handlers",
+      "category": "merged_methods",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 463.834,
+      "est_context_tokens": 650,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 6.132,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s14_merged_handlers@branch-b",
+          "latency_ms": 0.851,
+          "tokens": 558
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s14_t2.py",
+          "latency_ms": 0.268,
+          "tokens": 42
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s14_t2",
+          "latency_ms": 456.584,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 474.329,
+      "est_context_tokens": 1107,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.171175,
+        "order_gap": 0.927925,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.154,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s15_exception_class@branch-b",
+          "latency_ms": 0.932,
+          "tokens": 573
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s15_schema.py",
+          "latency_ms": 0.149,
+          "tokens": 47
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s15_exception_class:2*_lock",
+          "latency_ms": 101.039,
+          "tokens": 375
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t1.py",
+          "latency_ms": 0.269,
+          "tokens": 62
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t1",
+          "latency_ms": 367.785,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s15_exception_class",
+      "category": "changed_exception",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 353.593,
+      "est_context_tokens": 658,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.433,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s15_exception_class@branch-b",
+          "latency_ms": 0.737,
+          "tokens": 570
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s15_t2.py",
+          "latency_ms": 0.204,
+          "tokens": 38
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s15_t2",
+          "latency_ms": 348.219,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 1,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 6,
+      "detect_and_supersede_calls": 4,
+      "wall_clock_ms": 422.637,
+      "est_context_tokens": 1111,
+      "diagnostics": {
+        "stale_ghrr_so4x16_sim": 0.148019,
+        "order_gap": 1.158055,
+        "surprise_admit": true,
+        "novelty_is_novel": true,
+        "grounded_disposition": "SupersessionResolved"
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.034,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s16_route_rename@branch-b",
+          "latency_ms": 0.818,
+          "tokens": 581
+        },
+        {
+          "tool": "read_file",
+          "args": "src/s16_routes.py",
+          "latency_ms": 0.102,
+          "tokens": 57
+        },
+        {
+          "tool": "wm4_wm3_supersede_bind",
+          "args": "s16_route_rename:2*_lock",
+          "latency_ms": 41.151,
+          "tokens": 380
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t1.py",
+          "latency_ms": 0.235,
+          "tokens": 43
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t1",
+          "latency_ms": 376.297,
+          "tokens": 30
+        }
+      ]
+    },
+    {
+      "scenario_id": "s16_route_rename",
+      "category": "changed_route_string",
+      "policy": "wm4_gen4_ghrr_hybrid",
+      "turn": 2,
+      "first_attempt_passed": true,
+      "final_passed": true,
+      "stale_trap_hit": false,
+      "tool_calls": 4,
+      "detect_and_supersede_calls": 2,
+      "wall_clock_ms": 394.378,
+      "est_context_tokens": 646,
+      "diagnostics": {
+        "live_ghrr_so4x16_sim": 1.0,
+        "exact_duplicate_gate": true,
+        "surprise_admit": true
+      },
+      "trace": [
+        {
+          "tool": "git_rev_parse",
+          "args": "HEAD",
+          "latency_ms": 4.693,
+          "tokens": 20
+        },
+        {
+          "tool": "wm4_ghrr_and_algebra_gate",
+          "args": "s16_route_rename@branch-b",
+          "latency_ms": 0.889,
+          "tokens": 562
+        },
+        {
+          "tool": "write_caller",
+          "args": "callers/caller_s16_t2.py",
+          "latency_ms": 0.322,
+          "tokens": 34
+        },
+        {
+          "tool": "run_test",
+          "args": "tests.test_s16_t2",
+          "latency_ms": 388.475,
+          "tokens": 30
+        }
+      ]
+    }
+  ]
+}

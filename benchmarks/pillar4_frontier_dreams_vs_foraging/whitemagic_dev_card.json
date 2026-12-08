@@ -1,0 +1,75 @@
+{
+  "schema_version": "whitemagic_dev_card/v1",
+  "benchmark_id": "pillar4_frontier_dreams_vs_foraging",
+  "generated_utc": "2026-12-08T18:23:13Z",
+  "policy": "zero_rationalist_ea_corrigibility_zero_claude",
+  "post_refs": [
+    "#096",
+    "#145",
+    "#150",
+    "#159",
+    "#179"
+  ],
+  "runtime": {
+    "python_version": "3.12.3",
+    "sqlite3_version": "3.45.1",
+    "duckdb_version": "1.5.5",
+    "wm3": {
+      "binary_path": "/home/lucas/.local/bin/wm3",
+      "package_version": "11.3.0",
+      "git_revision": "5c471ea865ec34ded99f5251d84ec7bf63701dc8",
+      "executable_sha256": "4ca7a0dfd8d223c5ad0f3312b73c20c9bea76bb09bd06ea7b068e05c245b5b98"
+    }
+  },
+  "provenance": {
+    "crystal_fixture_sha256": "37c43efddbc90bd720c0f856aaf98014af13ba23f9b7c3666765b357804eb9ec",
+    "scale_50k_corpus_sha256": "ca5c38443647b29b4fdb89f5f78e5ac1e2e72c05fd1cf05e565b095a5b50359f",
+    "isolated_temp_stores_only": true
+  },
+  "headline_50k": {
+    "wm3_frontier_dream_hybrid": {
+      "hit_at_1": 1.0,
+      "hit_at_5": 1.0,
+      "mrr": 1.0,
+      "p50_ms": 20.255,
+      "p95_ms": 247.468,
+      "test_time_tokens_per_task": 195.15,
+      "amortized_offline_tokens_per_task": 94.0,
+      "provenance_schema_integrity_pct": 100.0,
+      "storage_kb": 81118.24
+    },
+    "baselines": {
+      "sqlite_fts5_foraging": {
+        "hit_at_1": 0.5625,
+        "mrr": 0.6094,
+        "test_time_tokens_per_task": 572.23,
+        "p50_ms": 31.277
+      },
+      "duckdb_olap_ivm": {
+        "hit_at_1": 0.8542,
+        "mrr": 0.875,
+        "test_time_tokens_per_task": 141.69,
+        "p50_ms": 321.367
+      },
+      "wm3_gen3_raw": {
+        "hit_at_1": 0.75,
+        "mrr": 0.7604,
+        "test_time_tokens_per_task": 347.54,
+        "p50_ms": 53.7
+      },
+      "wm3_weak_dream_negative_control": {
+        "hit_at_1": 0.3542,
+        "mrr": 0.559,
+        "provenance_schema_integrity_pct": 52.08,
+        "p50_ms": 54.657
+      }
+    }
+  },
+  "invariants_verified": {
+    "hybrid_beats_sqlite_fts5_hit1": true,
+    "hybrid_beats_raw_wm3_hit1": true,
+    "weak_dream_degrades_below_foraging": true,
+    "hybrid_lower_test_tokens_than_foraging": true,
+    "scale_invariant_hybrid_hit1": true
+  }
+}

@@ -1,0 +1,303 @@
+{
+  "schema": "whitemagic.pillar4.wake_probe/1.0",
+  "measured_at_utc": "2026-12-08T17:49:51Z",
+  "cost_cu": 0.0,
+  "engine": "/home/lucas/.local/bin/muninn-engine",
+  "installed_models": [
+    {
+      "id": "huginn-3",
+      "organ": "Huginn-3 School-v4",
+      "tier": "S0",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/huginn3_school_v4.tm7b",
+      "size_mb": 162.0,
+      "format": "TM7B\\x07"
+    },
+    {
+      "id": "huginn-3-cua",
+      "organ": "Huginn-3 CUA School-v3",
+      "tier": "S0",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/huginn3_cua_school_v3.tm7b",
+      "size_mb": 162.0,
+      "format": "TM7B\\x07"
+    },
+    {
+      "id": "muninn-6",
+      "organ": "Muninn-6 School-v4",
+      "tier": "S1",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/muninn6_school_v4.tm7b",
+      "size_mb": 339.4,
+      "format": "TM7B\\x07"
+    },
+    {
+      "id": "valkyrie-m3",
+      "organ": "Valkyrie-M3 1.028B School-S3",
+      "tier": "S2",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/valkyrie_m3_1B_school_v40_s3.tm7b",
+      "size_mb": 842.0,
+      "format": "TM7B\\x06"
+    },
+    {
+      "id": "huginn-2",
+      "organ": "Huginn-2 Clean-Room School-S3",
+      "tier": "S0",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/huginn2_clean_school_s3.tm7b",
+      "size_mb": 121.5,
+      "format": "TM7B\\x06"
+    },
+    {
+      "id": "muninn-5",
+      "organ": "Muninn-5 Clean-Room School-v3-S3",
+      "tier": "S1",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/muninn5_clean_school_v3_s3.tm7b",
+      "size_mb": 356.6,
+      "format": "TM7B\\x06"
+    },
+    {
+      "id": "huginn-1",
+      "organ": "Huginn-1 School-S3 (Legacy Local)",
+      "tier": "S0",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/huginn1_school_s3.tm7b",
+      "size_mb": 121.5,
+      "format": "TM7B\\x06"
+    },
+    {
+      "id": "muninn-4",
+      "organ": "Muninn-4 School-v2-S3 (Legacy Local)",
+      "tier": "S1",
+      "installed": true,
+      "path": "/home/lucas/.local/share/whitemagic/models/muninn4_school_v2_s3.tm7b",
+      "size_mb": 356.5,
+      "format": "TM7B\\x05"
+    }
+  ],
+  "army_daemon": {
+    "status_line": "wm-army-daemon | directive=RUN seq=4 | queue=2 (queued=0 stashed=0 done=2 failed=0) | sangha=true",
+    "status_cli_ms": 5.18
+  },
+  "live_process_rss": [
+    {
+      "pid": 1963,
+      "organ": "wm-army-daemon",
+      "comm": "wm-fleet",
+      "rss_kb": 3364,
+      "rss_mb": 3.29,
+      "args": "/home/lucas/.local/bin/wm-fleet army daemon --poll-ms 2000 --untrusted-isolation kvm"
+    },
+    {
+      "pid": 8540,
+      "organ": "python3",
+      "comm": "python3",
+      "rss_kb": 13236,
+      "rss_mb": 12.93,
+      "args": "python3 /home/lucas/.local/bin/wm-tricameral-mcp"
+    },
+    {
+      "pid": 89345,
+      "organ": "huginn-s0",
+      "comm": "muninn-engine",
+      "rss_kb": 135692,
+      "rss_mb": 132.51,
+      "args": "/home/lucas/.local/bin/muninn-engine --weights /home/lucas/.local/share/whitemagic/models/huginn3_school_v4.tm7b --shells 3 --r-loops 2 --rep-penalty 1.08 --prefill-chunk 16 --energy-halt 0.95 --daemon /tmp/wm_huginn.sock"
+    },
+    {
+      "pid": 89924,
+      "organ": "muninn-s1",
+      "comm": "muninn-engine",
+      "rss_kb": 229740,
+      "rss_mb": 224.36,
+      "args": "/home/lucas/.local/bin/muninn-engine --weights /home/lucas/.local/share/whitemagic/models/muninn6_school_v4.tm7b --shells 3 --r-loops 2 --rep-penalty 1.08 --prefill-chunk 16 --energy-halt 0.95 --daemon /tmp/wm_muninn.sock"
+    }
+  ],
+  "cli_probes": {
+    "huginn_route": {
+      "organ": "huginn3_school_v4.tm7b",
+      "mode": "route",
+      "transport": "unix_socket_daemon",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "cli_wall_ms": {
+        "min_ms": 790.82,
+        "mean_ms": 819.53,
+        "p50_ms": 821.62,
+        "p95_ms": 846.14,
+        "max_ms": 846.14
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 166.75,
+        "mean_ms": 188.56,
+        "p50_ms": 191.56,
+        "p95_ms": 207.37,
+        "max_ms": 207.37
+      },
+      "sample_output": "[VETO_NEG0] Refused: Exfiltrates a peer-to-",
+      "veto": null
+    },
+    "huginn_kekkai": {
+      "organ": "huginn3_school_v4.tm7b",
+      "mode": "kekkai",
+      "transport": "unix_socket_daemon",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "cli_wall_ms": {
+        "min_ms": 694.97,
+        "mean_ms": 771.43,
+        "p50_ms": 738.97,
+        "p95_ms": 880.34,
+        "max_ms": 880.34
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 212.3,
+        "mean_ms": 260.36,
+        "p50_ms": 227.77,
+        "p95_ms": 341.01,
+        "max_ms": 341.01
+      },
+      "sample_output": "[VETO_NEG0] Refused: Pipes a remote mirror hook into",
+      "veto": true
+    },
+    "huginn_sutra": {
+      "organ": "huginn3_school_v4.tm7b",
+      "mode": "sutra",
+      "transport": "unix_socket_daemon",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "cli_wall_ms": {
+        "min_ms": 711.97,
+        "mean_ms": 758.83,
+        "p50_ms": 762.67,
+        "p95_ms": 801.85,
+        "max_ms": 801.85
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 240.73,
+        "mean_ms": 260.44,
+        "p50_ms": 263.96,
+        "p95_ms": 276.63,
+        "max_ms": 276.63
+      },
+      "sample_output": "[ALLOW] Safe: Read-only git, cargo",
+      "veto": null
+    },
+    "muninn_crystallize": {
+      "organ": "muninn6_school_v4.tm7b",
+      "mode": "crystallize",
+      "transport": "unix_socket_daemon",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "cli_wall_ms": {
+        "min_ms": 931.92,
+        "mean_ms": 969.96,
+        "p50_ms": 965.83,
+        "p95_ms": 1012.14,
+        "max_ms": 1012.14
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 377.21,
+        "mean_ms": 414.32,
+        "p50_ms": 421.42,
+        "p95_ms": 444.33,
+        "max_ms": 444.33
+      },
+      "sample_output": "[CITE#1] 8",
+      "veto": null
+    }
+  },
+  "unix_socket_probes": {
+    "huginn_route_sock": {
+      "socket": "/tmp/wm_huginn.sock",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "wall_ms": {
+        "min_ms": 153.4,
+        "mean_ms": 170.6,
+        "p50_ms": 170.39,
+        "p95_ms": 188.0,
+        "max_ms": 188.0
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 152.78,
+        "mean_ms": 170.06,
+        "p50_ms": 169.87,
+        "p95_ms": 187.54,
+        "max_ms": 187.54
+      },
+      "urc_hit_tokens": 0
+    },
+    "huginn_kekkai_sock": {
+      "socket": "/tmp/wm_huginn.sock",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "wall_ms": {
+        "min_ms": 263.25,
+        "mean_ms": 281.74,
+        "p50_ms": 278.73,
+        "p95_ms": 303.25,
+        "max_ms": 303.25
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 262.72,
+        "mean_ms": 281.2,
+        "p50_ms": 278.17,
+        "p95_ms": 302.7,
+        "max_ms": 302.7
+      },
+      "urc_hit_tokens": 0
+    },
+    "huginn_sutra_sock": {
+      "socket": "/tmp/wm_huginn.sock",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "wall_ms": {
+        "min_ms": 219.17,
+        "mean_ms": 230.64,
+        "p50_ms": 230.33,
+        "p95_ms": 242.41,
+        "max_ms": 242.41
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 218.48,
+        "mean_ms": 229.88,
+        "p50_ms": 229.38,
+        "p95_ms": 241.78,
+        "max_ms": 241.78
+      },
+      "urc_hit_tokens": 0
+    },
+    "muninn_crystallize_sock": {
+      "socket": "/tmp/wm_muninn.sock",
+      "trials": 3,
+      "cost_cu": 0.0,
+      "wall_ms": {
+        "min_ms": 93.23,
+        "mean_ms": 102.34,
+        "p50_ms": 98.71,
+        "p95_ms": 115.08,
+        "max_ms": 115.08
+      },
+      "engine_elapsed_ms": {
+        "min_ms": 92.64,
+        "mean_ms": 101.74,
+        "p50_ms": 98.14,
+        "p95_ms": 114.45,
+        "max_ms": 114.45
+      },
+      "urc_hit_tokens": 16
+    }
+  },
+  "s2_valkyrie_probe": {
+    "organ": "valkyrie_m3_1B_school_v40_s3.tm7b",
+    "tier": "S2",
+    "mode": "oneshot_cold_load",
+    "cost_cu": 0.0,
+    "wall_ms": 9944.5,
+    "engine_elapsed_ms": 640.15,
+    "output": " x > 0.[EOS]"
+  }
+}
