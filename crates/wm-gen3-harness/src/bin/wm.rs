@@ -101,6 +101,12 @@ struct RecallArgs {
     /// Explicit inspection promise: content-only, no-audit, strict-zero-write (Stage 4)
     #[arg(long)]
     inspect_promise: Option<String>,
+    /// Active git branch for branch-switch supersession gating
+    #[arg(long)]
+    branch: Option<String>,
+    /// Active git commit SHA for branch-switch supersession gating
+    #[arg(long)]
+    commit: Option<String>,
 }
 
 #[derive(Args)]
@@ -126,6 +132,12 @@ struct EvidenceRecallArgs {
     /// Opt-in bounded adaptive expansion
     #[arg(long)]
     adaptive: bool,
+    /// Active git branch for branch-switch supersession gating
+    #[arg(long)]
+    branch: Option<String>,
+    /// Active git commit SHA for branch-switch supersession gating
+    #[arg(long)]
+    commit: Option<String>,
 }
 
 #[derive(Args)]
@@ -2200,6 +2212,8 @@ fn main() {
                 resonance,
                 resonance_hops,
                 inspect_promise,
+                branch,
+                commit,
             } = *args;
             let journal_path = store_path.join("journal.jsonl");
             let mut substrate = match inspect_promise {
@@ -2304,6 +2318,18 @@ fn main() {
                 resonance_hops,
             };
 
+            let branch_ctx = if branch.is_some() || commit.is_some() {
+                Some(wm_gen3_core::BranchContext::new(
+                    branch.as_deref().unwrap_or_default(),
+                    commit.as_deref().unwrap_or_default(),
+                ))
+            } else {
+                None
+            };
+            if let Some(ref ctx) = branch_ctx {
+                substrate.set_branch_context(ctx.clone());
+            }
+
             if evidence {
                 match substrate.recall_evidence(&q) {
                     Ok(bundle) => {
@@ -2374,6 +2400,8 @@ fn main() {
                 historical,
                 scope,
                 adaptive,
+                branch,
+                commit,
             } = *args;
             let journal_path = store_path.join("journal.jsonl");
             let mut substrate =
@@ -2385,11 +2413,21 @@ fn main() {
                     }
                 };
 
+            let mut json_branch: Option<String> = None;
+            let mut json_commit: Option<String> = None;
             let q = if let Some(raw) = request_json {
                 let v: serde_json::Value = serde_json::from_str(&raw).unwrap_or_else(|e| {
                     eprintln!("Invalid request_json: {e}");
                     std::process::exit(1);
                 });
+                json_branch = v
+                    .get("branch")
+                    .and_then(serde_json::Value::as_str)
+                    .map(String::from);
+                json_commit = v
+                    .get("commit")
+                    .and_then(serde_json::Value::as_str)
+                    .map(String::from);
                 RecallQuery {
                     query: v
                         .get("query")
@@ -2449,6 +2487,15 @@ fn main() {
                     resonance_hops: 2,
                 }
             };
+
+            let eff_branch = branch.or(json_branch);
+            let eff_commit = commit.or(json_commit);
+            if eff_branch.is_some() || eff_commit.is_some() {
+                substrate.set_branch_context(wm_gen3_core::BranchContext::new(
+                    eff_branch.unwrap_or_default(),
+                    eff_commit.unwrap_or_default(),
+                ));
+            }
 
             match substrate.recall_evidence(&q) {
                 Ok(bundle) => {

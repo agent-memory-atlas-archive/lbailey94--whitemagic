@@ -6,6 +6,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -18,10 +19,11 @@ sys.path.insert(0, str(HERE))
 from corpus_generator import (  # noqa: E402
     QUERY_CLASSES,
     SCALES,
+    SEED,
     corpus_sha256,
     generate_dataset,
 )
-from run_benchmark import summarize_outcomes  # noqa: E402
+from run_benchmark import compute_scaling_analysis, summarize_outcomes  # noqa: E402
 from systems import (  # noqa: E402
     DuckDBOLAPIVMEngine,
     SQLiteFTS5ForagingEngine,
@@ -29,6 +31,7 @@ from systems import (  # noqa: E402
     WM3Gen3RawEngine,
     WM3WeakDreamEngine,
     build_base_wm3_store,
+    guard_isolated_path,
 )
 
 
@@ -169,3 +172,134 @@ def test_results_and_dev_card_schema_and_scale_invariance() -> None:
     # Dev card invariant checks
     for k, v in card["invariants_verified"].items():
         assert v is True, f"Dev card invariant failed: {k}"
+
+
+def test_parameterized_seed_determinism() -> None:
+    """Parameterized seeds are deterministic and distinct; default SEED matches committed 1K SHA."""
+    committed = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    ev_default, _, _ = generate_dataset(1000, seed=SEED)
+    assert corpus_sha256(ev_default) == committed["scales"]["1000"]["corpus_sha256"]
+
+    ev_s1_a, q_s1_a, c_s1_a = generate_dataset(500, seed=123456)
+    ev_s1_b, q_s1_b, c_s1_b = generate_dataset(500, seed=123456)
+    ev_s2, _, _ = generate_dataset(500, seed=654321)
+
+    assert len(ev_s1_a) == 500
+    assert len({e.session_id for e in ev_s1_a}) >= 240
+    assert len(q_s1_a) == 48
+    assert len(c_s1_a) == 24
+    assert corpus_sha256(ev_s1_a) == corpus_sha256(ev_s1_b)
+    assert corpus_sha256(ev_s1_a) != corpus_sha256(ev_s2)
+    assert [q.query_id for q in q_s1_a] == [q.query_id for q in q_s1_b]
+    assert [c.crystal_id for c in c_s1_a] == [c.crystal_id for c in c_s1_b]
+
+
+def test_live_gen3_guard_and_context_cleanup() -> None:
+    """Live Gen3 store paths are strictly rejected and DB connections close on context exit."""
+    with pytest.raises(PermissionError):
+        guard_isolated_path(Path("/home/lucas/.local/share/whitemagic/gen3"))
+    with pytest.raises(PermissionError):
+        guard_isolated_path(Path("/home/lucas/.local/share/whitemagic/gen3/nested"))
+
+    events, _, _ = generate_dataset(500, seed=SEED)
+    with tempfile.TemporaryDirectory(prefix="p4_ctx_cleanup_") as td:
+        wdir = Path(td)
+        with SQLiteFTS5ForagingEngine(wdir, events) as sq, DuckDBOLAPIVMEngine(wdir, events) as dk:
+            assert sq.conn is not None
+            assert dk.conn is not None
+        assert sq.conn is None
+        assert dk.conn is None
+
+
+def test_cli_isolated_scaling_run_and_scaling_analysis() -> None:
+    """Run CLI into isolated --out-dir with --scales 500,1000 --verify-determinism --json."""
+    committed_results_before = (HERE / "results.json").read_text(encoding="utf-8")
+
+    with tempfile.TemporaryDirectory(prefix="p4_cli_out_") as td:
+        out_dir = Path(td)
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(HERE / "run_benchmark.py"),
+                "--scales",
+                "500,1000",
+                "--seed",
+                "20261209",
+                "--out-dir",
+                str(out_dir),
+                "--verify-determinism",
+                "--json",
+            ],
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        payload = json.loads(proc.stdout)
+
+        for fname in (
+            "dream_crystals_fixture.json",
+            "results.json",
+            "SUMMARY.md",
+            "whitemagic_dev_card.json",
+        ):
+            assert (out_dir / fname).exists(), f"Missing {fname} in isolated --out-dir"
+
+        res = json.loads((out_dir / "results.json").read_text(encoding="utf-8"))
+        card = json.loads((out_dir / "whitemagic_dev_card.json").read_text(encoding="utf-8"))
+
+        assert payload["seed"] == 20261209
+        assert payload["scales_evaluated"] == [500, 1000]
+        assert res["determinism_verification"]["verified"] is True
+        assert res["determinism_verification"]["corpus_sha256_match"] is True
+        assert res["determinism_verification"]["metrics_identical"] is True
+
+        sa = res["scaling_analysis"]
+        assert sa == payload["scaling_analysis"]
+        assert sa["scales_evaluated"] == [500, 1000]
+        assert sa["min_scale"] == 500
+        assert sa["max_scale"] == 1000
+
+        for sys_name in (
+            "sqlite_fts5_foraging",
+            "duckdb_olap_ivm",
+            "wm3_gen3_raw",
+            "wm3_weak_dream",
+            "wm3_frontier_dream_hybrid",
+        ):
+            st = sa["systems"][sys_name]
+            assert set(st["p50_ms_by_scale"]) == {"500", "1000"}
+            assert st["p50_growth_ratio"] is not None and st["p50_growth_ratio"] > 0
+            assert st["storage_bytes_per_row"]["500"] > 0
+            assert st["storage_bytes_per_row"]["1000"] > 0
+            assert "hit_at_1_stability_delta" in st
+            assert set(st["test_token_savings_vs_sqlite_fts5_pct"]) == {"500", "1000"}
+
+        # Scaling invariants
+        comp = sa["comparison_summary"]
+        assert comp["hybrid_scale_invariant_hit_at_1"] is True
+        assert sa["systems"]["wm3_frontier_dream_hybrid"]["hit_at_1_stability_delta"] == 0.0
+        assert comp["systems"]["duckdb_olap_ivm"]["multi_session_olap_hit_at_1"] == 1.0
+        assert comp["duckdb_vs_sqlite_fts5_olap_hit_at_1_delta"] > 0
+        assert comp["weak_dream_hit_at_1_degradation_vs_raw"] < 0
+        assert comp["systems"]["wm3_frontier_dream_hybrid"]["provenance_schema_integrity_pct"] == 100.0
+        assert comp["hybrid_test_token_savings_vs_sqlite_fts5_pct"] > 0
+
+        for k, v in card["invariants_verified"].items():
+            assert v is True, f"Isolated dev card invariant failed: {k}"
+
+    assert (HERE / "results.json").read_text(encoding="utf-8") == committed_results_before
+
+
+def test_compute_scaling_analysis_on_committed_results() -> None:
+    """Verify scaling_analysis telemetry over the committed 1K -> 10K -> 50K results."""
+    committed = json.loads((HERE / "results.json").read_text(encoding="utf-8"))
+    sa = compute_scaling_analysis(committed["scales"])
+    assert sa["scales_evaluated"] == [1000, 10000, 50000]
+    hyb = sa["systems"]["wm3_frontier_dream_hybrid"]
+    assert hyb["p50_50k_over_1k"] is not None and hyb["p50_50k_over_1k"] > 0
+    assert hyb["hit_at_1_stability_delta"] == 0.0
+    comp = sa["comparison_summary"]
+    assert comp["headline_scale"] == 50000
+    assert comp["duckdb_vs_sqlite_fts5_olap_hit_at_1_delta"] > 0
+    assert comp["weak_dream_hit_at_1_degradation_vs_raw"] < 0
+    assert comp["hybrid_test_token_savings_vs_sqlite_fts5_pct"] > 0

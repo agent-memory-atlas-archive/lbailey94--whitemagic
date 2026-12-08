@@ -876,6 +876,12 @@ pub struct EvidenceBundle {
     pub adaptive_expanded: bool,
     #[serde(default)]
     pub resonance_expanded: bool,
+    #[serde(default)]
+    pub needs_reforage: bool,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub branch_context: Option<crate::branch_supersession::BranchContext>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub branch_action: Option<crate::branch_supersession::BranchForagingAction>,
 }
 
 pub use crate::store::InspectionPromise;
@@ -1127,6 +1133,7 @@ pub struct Substrate {
     pub(crate) initial_data_hash: Option<String>,
     pub(crate) initial_lock_hash: Option<String>,
     pub(crate) audit_events_count: usize,
+    branch_context: Option<crate::branch_supersession::BranchContext>,
     /// Deterministic temporal acceptance clock available only to core unit tests.
     #[cfg(test)]
     temporal_test_clock: Option<OffsetDateTime>,
@@ -1833,6 +1840,7 @@ impl Substrate {
             initial_data_hash,
             initial_lock_hash,
             audit_events_count: 0,
+            branch_context: None,
             #[cfg(test)]
             temporal_test_clock: None,
             #[cfg(test)]
@@ -1962,6 +1970,216 @@ impl Substrate {
     #[must_use]
     pub fn arbitration(&self) -> Arbitration {
         self.arbitration
+    }
+
+    /// Set the active git branch and commit context for branch-aware retrieval (#191).
+    pub fn set_branch_context(&mut self, ctx: crate::branch_supersession::BranchContext) {
+        self.branch_context = Some(ctx);
+    }
+
+    /// Clear any active branch and commit context.
+    pub fn clear_branch_context(&mut self) {
+        self.branch_context = None;
+    }
+
+    /// Return the currently configured branch context, if any.
+    #[must_use]
+    pub fn branch_context(&self) -> Option<&crate::branch_supersession::BranchContext> {
+        self.branch_context.as_ref()
+    }
+
+    /// Run branch-aware recall against `ctx`, promoting live-branch successors and
+    /// demoting stale branch/commit traps when `!q.include_historical`.
+    pub fn recall_with_branch(
+        &mut self,
+        q: &RecallQuery,
+        ctx: &crate::branch_supersession::BranchContext,
+    ) -> Result<crate::branch_supersession::BranchRecallResult, RecallError> {
+        let prev = self.branch_context.replace(ctx.clone());
+        let res = self.recall(q);
+        self.branch_context = prev;
+        let hits = res?;
+        let eval = self.evaluate_branch_hits_for_context(ctx, hits.clone(), q.limit);
+        Ok(crate::branch_supersession::BranchRecallResult {
+            branch_context: ctx.clone(),
+            hits,
+            action: eval.action,
+            needs_reforage: eval.needs_reforage,
+            stale_record_ids: eval.stale_record_ids,
+            promoted_record_ids: eval.promoted_record_ids,
+        })
+    }
+
+    /// Run branch-aware evidence recall against `ctx`.
+    pub fn recall_evidence_with_branch(
+        &mut self,
+        q: &RecallQuery,
+        ctx: &crate::branch_supersession::BranchContext,
+    ) -> Result<EvidenceBundle, RecallError> {
+        let prev = self.branch_context.replace(ctx.clone());
+        let res = self.recall_evidence(q);
+        self.branch_context = prev;
+        res
+    }
+
+    fn build_branch_revision_map(&self) -> HashMap<u64, u64> {
+        let mut map = self.store.relations_view().superseded_by_record_id.clone();
+        for entry in self.revision_entries() {
+            map.entry(entry.record_id).or_insert(entry.new_record_id);
+        }
+        map
+    }
+
+    fn resolve_terminal_branch_successor(
+        &self,
+        stale_id: u64,
+        rev_map: &HashMap<u64, u64>,
+        sanctuary_sealed: bool,
+    ) -> Option<Hit> {
+        let mut cur = rev_map.get(&stale_id).copied()?;
+        let mut visited = HashSet::from([stale_id]);
+        for _ in 0..32 {
+            if !visited.insert(cur) {
+                break;
+            }
+            if let Some(&next) = rev_map.get(&cur) {
+                cur = next;
+            } else {
+                break;
+            }
+        }
+        if cur == stale_id || !self.recall_record_visible(cur, sanctuary_sealed) {
+            return None;
+        }
+        let rec = self.store.get_record(cur).ok().flatten()?;
+        let relations_view = self.store.relations_view();
+        let sup_rel = relations_view.superseded_by.get(&cur).copied();
+        let sup_rec = rev_map.get(&cur).copied();
+        Some(Hit {
+            id: cur,
+            content: rec.content().to_string(),
+            source: rec.source().to_string(),
+            score: 0.0,
+            rank: 0,
+            superseded_by: sup_rel,
+            superseded_by_record_id: sup_rec,
+            superseded_by_relation_id: sup_rel,
+        })
+    }
+
+    fn evaluate_branch_hits_for_context(
+        &self,
+        ctx: &crate::branch_supersession::BranchContext,
+        hits: Vec<Hit>,
+        limit: usize,
+    ) -> crate::branch_supersession::BranchPolicyEvaluation {
+        let rev_map = self.build_branch_revision_map();
+        let sanctuary_sealed = self.hermit_crab_status().sealed;
+        crate::branch_supersession::evaluate_branch_hits(ctx, hits, limit, |stale_id| {
+            self.resolve_terminal_branch_successor(stale_id, &rev_map, sanctuary_sealed)
+        })
+    }
+
+    /// Atomically ingest a live-branch record, link it via `record_revision`, and
+    /// record a valid-time `assert_temporal` supersession on the live branch (#191).
+    pub fn supersede_branch_record(
+        &mut self,
+        authority: &crate::evidence::RatifiedChannel,
+        req: crate::branch_supersession::BranchSupersessionRequest,
+    ) -> Result<crate::branch_supersession::BranchSupersessionOutcome, String> {
+        use crate::temporal::{self as t, TemporalAssertionRequest, TemporalBound};
+        self.require_writable("branch.supersede")?;
+        self.validate_revision_prior(req.prior_record_id)?;
+        let prior_record = self
+            .store
+            .get_record(req.prior_record_id)
+            .map_err(|e| format!("prior record lookup failed: {e}"))?
+            .ok_or_else(|| format!("prior record {} not found", req.prior_record_id))?;
+
+        let valid_from_at = req
+            .valid_from_rfc3339
+            .clone()
+            .unwrap_or_else(t::now_rfc3339_utc);
+        let operation_id = req.operation_id.clone().unwrap_or_else(|| {
+            format!(
+                "branch-supersede-{}-{}",
+                req.prior_record_id,
+                Uuid::new_v4()
+            )
+        });
+        let probe_req = TemporalAssertionRequest {
+            operation_id: operation_id.clone(),
+            record_id: req.prior_record_id.saturating_add(1),
+            namespace: req.namespace.clone(),
+            subject: req.subject.clone(),
+            predicate: req.predicate.clone(),
+            source_id: req.source_id.clone(),
+            value: req.value.clone(),
+            valid_from: TemporalBound::Instant {
+                at: valid_from_at.clone(),
+            },
+            valid_until: TemporalBound::Unbounded,
+            supersedes: req.prior_assertion_id,
+        };
+        t::validate_request(&probe_req).map_err(|e| e.to_string())?;
+
+        let source = req.new_source.unwrap_or_else(|| {
+            let prior_src = prior_record.source();
+            let op = Uuid::new_v4();
+            if prior_src.starts_with("corpus:") {
+                format!("{prior_src}:branch:{op}")
+            } else {
+                format!("agent:branch:{op}")
+            }
+        });
+        let inserted = self.remember_batch(&[RememberItem {
+            content: req.new_content,
+            source,
+            kind: ImportKind::Reported,
+        }]);
+        let new_record_id = inserted
+            .into_iter()
+            .next()
+            .ok_or_else(|| "branch supersede remember_batch returned empty".to_string())??;
+
+        let revision = match self.record_revision(req.prior_record_id, new_record_id, &req.reason) {
+            Ok(rev) => rev,
+            Err(err) => {
+                let _ = self.rollback_unrevised_candidate(new_record_id, "branch.supersede");
+                return Err(err);
+            }
+        };
+
+        let temporal_req = TemporalAssertionRequest {
+            operation_id,
+            record_id: new_record_id,
+            namespace: req.namespace,
+            subject: req.subject,
+            predicate: req.predicate,
+            source_id: req.source_id,
+            value: req.value,
+            valid_from: TemporalBound::Instant { at: valid_from_at },
+            valid_until: TemporalBound::Unbounded,
+            supersedes: req.prior_assertion_id,
+        };
+        let temporal_assertion = self
+            .assert_temporal(authority, temporal_req)
+            .map_err(|e| e.to_string())?;
+
+        let mut f = serde_json::Map::new();
+        f.insert("prior_record_id".into(), req.prior_record_id.into());
+        f.insert("new_record_id".into(), new_record_id.into());
+        f.insert("branch".into(), req.branch_context.branch.into());
+        f.insert("commit".into(), req.branch_context.commit.into());
+        f.insert("assertion_id".into(), temporal_assertion.assertion_id.into());
+        self.j("branch.superseded", f);
+
+        Ok(crate::branch_supersession::BranchSupersessionOutcome {
+            prior_record_id: req.prior_record_id,
+            new_record_id,
+            revision,
+            temporal_assertion,
+        })
     }
 
     /// Enable the semantic projection primitive (`WM_GEN3_PROJECTION=1`).
@@ -3058,6 +3276,12 @@ impl Substrate {
                 f.insert("scope".into(), scope.clone().into());
                 f.insert("scope_considered".into(), 0usize.into());
             }
+            if let Some(ref ctx) = self.branch_context
+                && !q.include_historical
+            {
+                f.insert("branch_context".into(), serde_json::json!(ctx));
+                f.insert("needs_reforage".into(), true.into());
+            }
             self.j("selection.decision", f);
             return Ok(Vec::new());
         }
@@ -3721,6 +3945,12 @@ impl Substrate {
             f.insert("projection_ran".into(), projection_ran.into());
             f.insert("projection_error".into(), projection_error.into());
             f.insert("projection_pass_ms".into(), projection_pass_ms.into());
+            if let Some(ref ctx) = self.branch_context
+                && !q.include_historical
+            {
+                f.insert("branch_context".into(), serde_json::json!(ctx));
+                f.insert("needs_reforage".into(), true.into());
+            }
             self.j("selection.decision", f);
             return Ok(Vec::new());
         }
@@ -5040,6 +5270,12 @@ impl Substrate {
             f.insert("min_coverage".into(), q.min_coverage.into());
             f.insert("projection_ran".into(), projection_ran.into());
             f.insert("projection_error".into(), projection_error.into());
+            if let Some(ref ctx) = self.branch_context
+                && !q.include_historical
+            {
+                f.insert("branch_context".into(), serde_json::json!(ctx));
+                f.insert("needs_reforage".into(), true.into());
+            }
             self.j("selection.decision", f);
             return Ok(Vec::new());
         }
@@ -5319,7 +5555,16 @@ impl Substrate {
             scored = reordered;
         }
 
-        scored.truncate(target_n);
+        let branch_ctx = if !q.include_historical {
+            self.branch_context.clone()
+        } else {
+            None
+        };
+        if branch_ctx.is_some() {
+            scored.truncate(target_n.max(24));
+        } else {
+            scored.truncate(target_n);
+        }
 
         let mut hits = Vec::new();
         let mut selected_json = Vec::new();
@@ -5376,6 +5621,26 @@ impl Substrate {
             });
         }
 
+        let branch_eval = branch_ctx
+            .as_ref()
+            .map(|ctx| self.evaluate_branch_hits_for_context(ctx, std::mem::take(&mut hits), target_n));
+        if let Some(ref eval) = branch_eval {
+            hits = eval.hits.clone();
+            selected_json = hits
+                .iter()
+                .map(|h| {
+                    serde_json::json!({
+                        "id": h.id,
+                        "rank": h.rank,
+                        "score": h.score,
+                        "superseded_by": h.superseded_by,
+                        "superseded_by_record_id": h.superseded_by_record_id,
+                        "superseded_by_relation_id": h.superseded_by_relation_id,
+                    })
+                })
+                .collect();
+        }
+
         // Hebbian Co-Activation tracking (neurons that fire together wire together)
         if hits.len() >= 2 {
             for i in 0..hits.len().min(5) {
@@ -5408,6 +5673,16 @@ impl Substrate {
         if let Some(scope) = &q.scope {
             f.insert("scope".into(), scope.clone().into());
             f.insert("scope_considered".into(), scope_considered.into());
+        }
+        if let (Some(ctx), Some(eval)) = (branch_ctx.as_ref(), branch_eval.as_ref()) {
+            f.insert("branch_context".into(), serde_json::json!(ctx));
+            f.insert("branch_action".into(), serde_json::json!(eval.action));
+            f.insert("needs_reforage".into(), eval.needs_reforage.into());
+            f.insert("stale_record_ids".into(), serde_json::json!(eval.stale_record_ids));
+            f.insert(
+                "promoted_record_ids".into(),
+                serde_json::json!(eval.promoted_record_ids),
+            );
         }
         f.insert(
             "arbitration".into(),
@@ -5463,6 +5738,18 @@ impl Substrate {
                 f.insert("scope_considered".into(), 0usize.into());
             }
             self.j("selection.decision", f);
+            let branch_context = if !q.include_historical {
+                self.branch_context.clone()
+            } else {
+                None
+            };
+            let needs_reforage = branch_context.is_some();
+            let branch_action = branch_context.as_ref().map(|_| {
+                crate::branch_supersession::BranchForagingAction::ReforageRequired {
+                    stale_record_ids: Vec::new(),
+                    reason: "no_query_tokens".to_string(),
+                }
+            });
             return Ok(EvidenceBundle {
                 hits: Vec::new(),
                 coverage: EvidenceCoverage::Unknown,
@@ -5480,6 +5767,9 @@ impl Substrate {
                 abstention_recommended: true,
                 adaptive_expanded: false,
                 resonance_expanded: false,
+                needs_reforage,
+                branch_context,
+                branch_action,
             });
         }
 
@@ -5897,10 +6187,58 @@ impl Substrate {
         }
         revision_links.sort_unstable();
 
+        let active_branch_ctx = if !q.include_historical {
+            self.branch_context.clone()
+        } else {
+            None
+        };
+        let (branch_needs_reforage, branch_action, all_branch_stale) =
+            if let Some(ref ctx) = active_branch_ctx {
+                let mut stale_ids = Vec::new();
+                let mut has_current = false;
+                for h in &hits {
+                    match ctx.evaluate_content(&h.content) {
+                        crate::branch_supersession::BranchSupersessionStatus::Current => {
+                            has_current = true;
+                        }
+                        crate::branch_supersession::BranchSupersessionStatus::StaleMismatch {
+                            ..
+                        } => {
+                            stale_ids.push(h.id);
+                        }
+                        crate::branch_supersession::BranchSupersessionStatus::Unscoped => {}
+                    }
+                }
+                let all_stale = !hits.is_empty() && stale_ids.len() == hits.len();
+                let reforage = hits.is_empty() || (!stale_ids.is_empty() && !has_current);
+                let action = if reforage {
+                    crate::branch_supersession::BranchForagingAction::ReforageRequired {
+                        stale_record_ids: stale_ids,
+                        reason: if hits.is_empty() {
+                            "no_branch_matching_evidence".to_string()
+                        } else {
+                            "branch_or_commit_mismatch_without_live_successor".to_string()
+                        },
+                    }
+                } else {
+                    crate::branch_supersession::BranchForagingAction::ServeCurrent
+                };
+                (reforage, Some(action), all_stale)
+            } else {
+                (false, None, false)
+            };
+
+        let effective_disposition = if all_branch_stale && !is_hist_query {
+            EvidenceDisposition::StaleOnly
+        } else {
+            disposition
+        };
+        let effective_abstention = abstention_recommended || branch_needs_reforage;
+
         let bundle = EvidenceBundle {
             hits,
             coverage,
-            disposition,
+            disposition: effective_disposition,
             stop_reason,
             evidence_record_ids,
             source_links,
@@ -5911,9 +6249,12 @@ impl Substrate {
             examined_count,
             total_content_bytes,
             uncovered_facets,
-            abstention_recommended,
+            abstention_recommended: effective_abstention,
             adaptive_expanded,
             resonance_expanded,
+            needs_reforage: branch_needs_reforage,
+            branch_context: active_branch_ctx,
+            branch_action,
         };
 
         let mut f = serde_json::Map::new();
@@ -5932,6 +6273,10 @@ impl Substrate {
             bundle.abstention_recommended.into(),
         );
         f.insert("adaptive_expanded".into(), bundle.adaptive_expanded.into());
+        f.insert("needs_reforage".into(), bundle.needs_reforage.into());
+        if let Some(ref action) = bundle.branch_action {
+            f.insert("branch_action".into(), serde_json::json!(action));
+        }
         f.insert("candidate_count".into(), bundle.candidate_count.into());
         f.insert("hits_count".into(), bundle.hits.len().into());
         f.insert(

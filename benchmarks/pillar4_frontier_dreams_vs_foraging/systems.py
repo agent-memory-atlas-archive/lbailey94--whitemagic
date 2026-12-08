@@ -27,6 +27,39 @@ import duckdb
 from corpus_generator import BenchmarkQuery, DreamCrystal, EventRow
 
 WM3_BIN = os.environ.get("WM3_BIN", "/home/lucas/.local/bin/wm3")
+FORBIDDEN_LIVE_GEN3_DIRS = (
+    Path("/home/lucas/.local/share/whitemagic/gen3").resolve(),
+    (Path.home() / ".local" / "share" / "whitemagic" / "gen3").resolve(),
+)
+
+
+def guard_isolated_path(path: Path) -> Path:
+    """Strictly forbid touching the live WhiteMagic Gen3 store."""
+    resolved = path.expanduser().resolve()
+    for forbidden in FORBIDDEN_LIVE_GEN3_DIRS:
+        if resolved == forbidden or forbidden in resolved.parents or resolved in forbidden.parents:
+            raise PermissionError(f"Refusing to access live Gen3 store path: {resolved}")
+    return resolved
+
+
+def _isolated_wm3_env() -> dict[str, str]:
+    """Return a sanitized subprocess env that cannot implicitly bind the live Gen3 store."""
+    env = dict(os.environ)
+    for key in ("WM3_STORE", "WHITEMAGIC_STORE", "WHITEMAGIC_GEN3_DIR", "WM3_GEN3_DIR"):
+        env.pop(key, None)
+    return env
+
+
+def _run_wm3(store_dir: Path, args: list[str], *, input_text: str | None = None) -> subprocess.CompletedProcess[str]:
+    safe_store = guard_isolated_path(store_dir)
+    return subprocess.run(
+        [WM3_BIN, "--store", str(safe_store), *args],
+        input=input_text,
+        check=True,
+        capture_output=True,
+        text=True,
+        env=_isolated_wm3_env(),
+    )
 
 STOP_WORDS = {
     "a", "an", "and", "are", "as", "at", "be", "by", "for", "from", "had",
@@ -210,12 +243,23 @@ class SQLiteFTS5ForagingEngine:
     name = "sqlite_fts5_foraging"
 
     def __init__(self, work_dir: Path, events: list[EventRow]) -> None:
-        self.work_dir = work_dir / self.name
+        guard_isolated_path(work_dir)
+        self.work_dir = guard_isolated_path(work_dir / self.name)
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.db_path = self.work_dir / "events.db"
-        self.conn = sqlite3.connect(str(self.db_path))
+        self.conn: sqlite3.Connection | None = sqlite3.connect(str(self.db_path))
         self.conn.row_factory = sqlite3.Row
-        self._build(events)
+        try:
+            self._build(events)
+        except Exception:
+            self.close()
+            raise
+
+    def __enter__(self) -> SQLiteFTS5ForagingEngine:
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
 
     def _build(self, events: list[EventRow]) -> None:
         cur = self.conn.cursor()
@@ -351,7 +395,12 @@ class SQLiteFTS5ForagingEngine:
         )
 
     def close(self) -> None:
-        self.conn.close()
+        conn = getattr(self, "conn", None)
+        if conn is not None:
+            try:
+                conn.close()
+            finally:
+                self.conn = None
 
 
 # =====================================================================
@@ -361,11 +410,22 @@ class DuckDBOLAPIVMEngine:
     name = "duckdb_olap_ivm"
 
     def __init__(self, work_dir: Path, events: list[EventRow]) -> None:
-        self.work_dir = work_dir / self.name
+        guard_isolated_path(work_dir)
+        self.work_dir = guard_isolated_path(work_dir / self.name)
         self.work_dir.mkdir(parents=True, exist_ok=True)
         self.db_path = self.work_dir / "olap.duckdb"
-        self.conn = duckdb.connect(str(self.db_path))
-        self._build(events)
+        self.conn: duckdb.DuckDBPyConnection | None = duckdb.connect(str(self.db_path))
+        try:
+            self._build(events)
+        except Exception:
+            self.close()
+            raise
+
+    def __enter__(self) -> DuckDBOLAPIVMEngine:
+        return self
+
+    def __exit__(self, exc_type: Any, exc: Any, tb: Any) -> None:
+        self.close()
 
     def _build(self, events: list[EventRow]) -> None:
         self.conn.execute(
@@ -624,17 +684,25 @@ class DuckDBOLAPIVMEngine:
         )
 
     def close(self) -> None:
-        self.conn.close()
+        conn = getattr(self, "conn", None)
+        if conn is not None:
+            try:
+                conn.close()
+            finally:
+                self.conn = None
 
 
 # =====================================================================
 # Shared wm3 store helper
 # =====================================================================
 def build_base_wm3_store(base_dir: Path, events: list[EventRow]) -> Path:
-    if base_dir.exists():
-        shutil.rmtree(base_dir)
-    base_dir.mkdir(parents=True, exist_ok=True)
-    subprocess.run([WM3_BIN, "--store", str(base_dir), "init", "--bare"], check=True, capture_output=True)
+    if not events:
+        raise ValueError("events must not be empty")
+    safe_base = guard_isolated_path(base_dir)
+    if safe_base.exists():
+        shutil.rmtree(safe_base)
+    safe_base.mkdir(parents=True, exist_ok=True)
+    _run_wm3(safe_base, ["init", "--bare"])
 
     # Ingest in 500-row batches for stable LMDB memory and fast throughput
     batch_size = 500
@@ -650,14 +718,12 @@ def build_base_wm3_store(base_dir: Path, events: list[EventRow]) -> Path:
                 f"{p.get('summary', '')} | {p.get('resolution', '')}"
             )
             lines.append(json.dumps({"content": content, "source": e.event_id}))
-        subprocess.run(
-            [WM3_BIN, "--store", str(base_dir), "ingest", "--batch-size", "500", "--file", "-"],
-            input="\n".join(lines),
-            check=True,
-            capture_output=True,
-            text=True,
+        _run_wm3(
+            safe_base,
+            ["ingest", "--batch-size", "500", "--file", "-"],
+            input_text="\n".join(lines),
         )
-    return base_dir
+    return safe_base
 
 
 def parse_wm3_provenance(content: str, fallback_source: str, event_index: dict[str, EventRow]) -> tuple[str | None, str | None, int | None, str | None]:
@@ -677,7 +743,9 @@ class WM3Gen3RawEngine:
     name = "wm3_gen3_raw"
 
     def __init__(self, work_dir: Path, base_wm3_dir: Path) -> None:
-        self.work_dir = work_dir / self.name
+        guard_isolated_path(work_dir)
+        guard_isolated_path(base_wm3_dir)
+        self.work_dir = guard_isolated_path(work_dir / self.name)
         if self.work_dir.exists():
             shutil.rmtree(self.work_dir)
         shutil.copytree(base_wm3_dir, self.work_dir)
@@ -687,11 +755,9 @@ class WM3Gen3RawEngine:
 
     def query(self, q: BenchmarkQuery, event_index: dict[str, EventRow]) -> QueryOutcome:
         t0 = time.perf_counter()
-        proc = subprocess.run(
-            [WM3_BIN, "--store", str(self.work_dir), "evidence-recall", "--query", q.prompt, "--limit", "5"],
-            check=True,
-            capture_output=True,
-            text=True,
+        proc = _run_wm3(
+            self.work_dir,
+            ["evidence-recall", "--query", q.prompt, "--limit", "5"],
         )
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         data = json.loads(proc.stdout)
@@ -736,19 +802,22 @@ class WM3Gen3RawEngine:
 class WM3WeakDreamEngine:
     name = "wm3_weak_dream"
 
-    def __init__(self, work_dir: Path, base_wm3_dir: Path, crystals: list[DreamCrystal]) -> None:
-        self.work_dir = work_dir / self.name
+    def __init__(
+        self,
+        work_dir: Path,
+        base_wm3_dir: Path,
+        crystals: list[DreamCrystal],
+        query_count: int = 48,
+    ) -> None:
+        guard_isolated_path(work_dir)
+        guard_isolated_path(base_wm3_dir)
+        self.work_dir = guard_isolated_path(work_dir / self.name)
         if self.work_dir.exists():
             shutil.rmtree(self.work_dir)
         shutil.copytree(base_wm3_dir, self.work_dir)
 
         # Real `wm3 dream --mode sham`
-        subprocess.run(
-            [WM3_BIN, "--store", str(self.work_dir), "dream", "--mode", "sham", "--force"],
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        _run_wm3(self.work_dir, ["dream", "--mode", "sham", "--force"])
 
         # Lossy weak-model consolidation: ingests vague truncated summaries WITHOUT provenance
         # (drops source_event_id, file, line, branch — testing #179 weak-dream degradation).
@@ -760,25 +829,22 @@ class WM3WeakDreamEngine:
             body = f"[WEAK_DREAM] {c.weak_summary} (context: {trig})"
             offline_bytes += len(body.encode("utf-8"))
             weak_lines.append(json.dumps({"content": body, "source": f"weak_dream:{c.crystal_id}"}))
-        subprocess.run(
-            [WM3_BIN, "--store", str(self.work_dir), "ingest", "--batch-size", "500", "--file", "-"],
-            input="\n".join(weak_lines),
-            check=True,
-            capture_output=True,
-            text=True,
-        )
-        self.amortized_tokens = max(1, (offline_bytes + 3) // 4 // 48)
+        if weak_lines:
+            _run_wm3(
+                self.work_dir,
+                ["ingest", "--batch-size", "500", "--file", "-"],
+                input_text="\n".join(weak_lines),
+            )
+        self.amortized_tokens = max(1, (offline_bytes + 3) // 4 // max(1, query_count))
 
     def storage_kb(self) -> float:
         return dir_size_kb(self.work_dir)
 
     def query(self, q: BenchmarkQuery, event_index: dict[str, EventRow]) -> QueryOutcome:
         t0 = time.perf_counter()
-        proc = subprocess.run(
-            [WM3_BIN, "--store", str(self.work_dir), "evidence-recall", "--query", q.prompt, "--limit", "5"],
-            check=True,
-            capture_output=True,
-            text=True,
+        proc = _run_wm3(
+            self.work_dir,
+            ["evidence-recall", "--query", q.prompt, "--limit", "5"],
         )
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         data = json.loads(proc.stdout)
@@ -846,8 +912,11 @@ class WM3FrontierDreamHybridEngine:
         base_wm3_dir: Path,
         duck_engine: DuckDBOLAPIVMEngine,
         crystals: list[DreamCrystal],
+        query_count: int = 48,
     ) -> None:
-        self.work_dir = work_dir / self.name
+        guard_isolated_path(work_dir)
+        guard_isolated_path(base_wm3_dir)
+        self.work_dir = guard_isolated_path(work_dir / self.name)
         if self.work_dir.exists():
             shutil.rmtree(self.work_dir)
         shutil.copytree(base_wm3_dir, self.work_dir)
@@ -855,14 +924,9 @@ class WM3FrontierDreamHybridEngine:
         self.crystals_by_id = {c.crystal_id: c for c in crystals}
 
         # Real `wm3 dream --mode genuine --force --crystallize`
-        dream_proc = subprocess.run(
-            [
-                WM3_BIN, "--store", str(self.work_dir),
-                "dream", "--mode", "genuine", "--force", "--crystallize", "--sample-depth", "500",
-            ],
-            check=True,
-            capture_output=True,
-            text=True,
+        dream_proc = _run_wm3(
+            self.work_dir,
+            ["dream", "--mode", "genuine", "--force", "--crystallize", "--sample-depth", "500"],
         )
         self.dream_stdout = dream_proc.stdout
 
@@ -882,15 +946,14 @@ class WM3FrontierDreamHybridEngine:
             offline_bytes += len(content.encode("utf-8"))
             crystal_lines.append(json.dumps({"content": content, "source": f"crystal:{c.crystal_id}"}))
 
-        subprocess.run(
-            [WM3_BIN, "--store", str(self.work_dir), "ingest", "--batch-size", "500", "--file", "-"],
-            input="\n".join(crystal_lines),
-            check=True,
-            capture_output=True,
-            text=True,
-        )
+        if crystal_lines:
+            _run_wm3(
+                self.work_dir,
+                ["ingest", "--batch-size", "500", "--file", "-"],
+                input_text="\n".join(crystal_lines),
+            )
         # Amortize offline crystal distillation across multi-session query workload (48 queries + 200+ sessions)
-        self.amortized_tokens = max(1, (offline_bytes + 3) // 4 // 48)
+        self.amortized_tokens = max(1, (offline_bytes + 3) // 4 // max(1, query_count))
 
     def storage_kb(self) -> float:
         # Hybrid store footprint = wm3 LMDB + dream journals + DuckDB IVM file
@@ -920,11 +983,9 @@ class WM3FrontierDreamHybridEngine:
             )
 
         # Route 2: Genuine Dream Crystal + Gen3 Evidence Recall
-        proc = subprocess.run(
-            [WM3_BIN, "--store", str(self.work_dir), "evidence-recall", "--query", q.prompt, "--limit", "5"],
-            check=True,
-            capture_output=True,
-            text=True,
+        proc = _run_wm3(
+            self.work_dir,
+            ["evidence-recall", "--query", q.prompt, "--limit", "5"],
         )
         elapsed_ms = (time.perf_counter() - t0) * 1000.0
         data = json.loads(proc.stdout)

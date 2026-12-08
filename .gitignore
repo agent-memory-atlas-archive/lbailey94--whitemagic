@@ -166,6 +166,8 @@ wm-leases.json
 !/scripts/check_site_counts.py
 !/scripts/curated_smoke_test.py
 !/scripts/sangha.py
+!/scripts/branch_supersession_policy.py
+!/scripts/glass_newsroom_hooks.py
 !/scripts/sangha_vcs.py
 !/scripts/sangha_registry.py
 !/scripts/longmemeval_bench.py

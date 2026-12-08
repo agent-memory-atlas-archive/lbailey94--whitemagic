@@ -1131,7 +1131,9 @@ pub fn get_full_curated_tools_list(readonly: bool) -> Value {
                     "min_importance": { "type": "number", "description": "Minimum memory importance (0-1)" },
                     "time_basis": { "type": "string", "description": "Time basis for since/until: 'recorded' or 'event'" },
                     "include_cold": { "type": "boolean", "description": "Opt-in unranked cold recovery" },
-                    "cold_scan_limit": { "type": "integer", "description": "Maximum cold records to scan when include_cold is set (default 2048)" }
+                    "cold_scan_limit": { "type": "integer", "description": "Maximum cold records to scan when include_cold is set (default 2048)" },
+                    "branch": { "type": "string", "description": "Optional active git branch for branch-switch supersession gating" },
+                    "commit": { "type": "string", "description": "Optional active git commit SHA for branch-switch supersession gating" }
                 },
                 "required": ["query"]
             }
@@ -3141,6 +3143,16 @@ fn handle_memory_search(args: &Value, substrate: &mut Substrate) -> Result<Value
         .get("resonance_hops")
         .and_then(Value::as_u64)
         .unwrap_or(2) as usize;
+    let branch = args
+        .get("branch")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    let commit = args
+        .get("commit")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
 
     let q = RecallQuery {
         query: query.to_string(),
@@ -3155,9 +3167,27 @@ fn handle_memory_search(args: &Value, substrate: &mut Substrate) -> Result<Value
         resonance_hops,
     };
 
-    let hits = substrate
-        .recall(&q)
-        .map_err(|e| format!("Recall failed: {e}"))?;
+    let branch_result = if branch.is_some() || commit.is_some() {
+        let ctx = wm_gen3_core::BranchContext::new(
+            branch.unwrap_or_default(),
+            commit.unwrap_or_default(),
+        );
+        Some(
+            substrate
+                .recall_with_branch(&q, &ctx)
+                .map_err(|e| format!("Recall failed: {e}"))?,
+        )
+    } else {
+        None
+    };
+
+    let hits = if let Some(ref br) = branch_result {
+        br.hits.clone()
+    } else {
+        substrate
+            .recall(&q)
+            .map_err(|e| format!("Recall failed: {e}"))?
+    };
 
     let mut remaining_budget = aggregate_content_cap;
     let results: Vec<Value> = hits
@@ -3192,12 +3222,22 @@ fn handle_memory_search(args: &Value, substrate: &mut Substrate) -> Result<Value
         })
         .collect();
 
-    Ok(json!({
+    let mut resp = json!({
         "status": "success",
         "query": query,
         "count": results.len(),
         "results": results
-    }))
+    });
+    if let Some(br) = branch_result
+        && let Some(obj) = resp.as_object_mut()
+    {
+        obj.insert("branch_context".into(), json!(br.branch_context));
+        obj.insert("branch_action".into(), json!(br.action));
+        obj.insert("needs_reforage".into(), json!(br.needs_reforage));
+        obj.insert("stale_record_ids".into(), json!(br.stale_record_ids));
+        obj.insert("promoted_record_ids".into(), json!(br.promoted_record_ids));
+    }
+    Ok(resp)
 }
 
 fn handle_memory_recall_evidence(args: &Value, substrate: &mut Substrate) -> Result<Value, String> {
@@ -3238,6 +3278,16 @@ fn handle_memory_recall_evidence(args: &Value, substrate: &mut Substrate) -> Res
         .get("resonance_hops")
         .and_then(Value::as_u64)
         .unwrap_or(2) as usize;
+    let branch = args
+        .get("branch")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
+    let commit = args
+        .get("commit")
+        .and_then(Value::as_str)
+        .map(str::trim)
+        .filter(|s| !s.is_empty());
 
     let q = RecallQuery {
         query: query.to_string(),
@@ -3252,9 +3302,19 @@ fn handle_memory_recall_evidence(args: &Value, substrate: &mut Substrate) -> Res
         resonance_hops,
     };
 
-    let bundle = substrate
-        .recall_evidence(&q)
-        .map_err(|e| format!("Recall evidence failed: {e}"))?;
+    let bundle = if branch.is_some() || commit.is_some() {
+        let ctx = wm_gen3_core::BranchContext::new(
+            branch.unwrap_or_default(),
+            commit.unwrap_or_default(),
+        );
+        substrate
+            .recall_evidence_with_branch(&q, &ctx)
+            .map_err(|e| format!("Recall evidence failed: {e}"))?
+    } else {
+        substrate
+            .recall_evidence(&q)
+            .map_err(|e| format!("Recall evidence failed: {e}"))?
+    };
 
     let hits_with_uuid: Vec<Value> = bundle
         .hits
@@ -3278,7 +3338,7 @@ fn handle_memory_recall_evidence(args: &Value, substrate: &mut Substrate) -> Res
         })
         .collect();
 
-    Ok(json!({
+    let mut resp = json!({
         "status": "success",
         "query": query,
         "coverage": bundle.coverage,
@@ -3286,6 +3346,7 @@ fn handle_memory_recall_evidence(args: &Value, substrate: &mut Substrate) -> Res
         "stop_reason": bundle.stop_reason,
         "abstention_recommended": bundle.abstention_recommended,
         "adaptive_expanded": bundle.adaptive_expanded,
+        "needs_reforage": bundle.needs_reforage,
         "candidate_count": bundle.candidate_count,
         "examined_count": bundle.examined_count,
         "total_content_bytes": bundle.total_content_bytes,
@@ -3295,7 +3356,16 @@ fn handle_memory_recall_evidence(args: &Value, substrate: &mut Substrate) -> Res
         "source_links": bundle.source_links,
         "revision_links": bundle.revision_links,
         "hits": hits_with_uuid
-    }))
+    });
+    if let Some(obj) = resp.as_object_mut() {
+        if let Some(ref ctx) = bundle.branch_context {
+            obj.insert("branch_context".into(), json!(ctx));
+        }
+        if let Some(ref action) = bundle.branch_action {
+            obj.insert("branch_action".into(), json!(action));
+        }
+    }
+    Ok(resp)
 }
 
 fn handle_memory_read(args: &Value, substrate: &Substrate) -> Result<Value, String> {

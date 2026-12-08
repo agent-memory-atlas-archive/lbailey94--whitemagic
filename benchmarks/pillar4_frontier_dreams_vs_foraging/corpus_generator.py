@@ -853,12 +853,13 @@ def build_signal_spec() -> tuple[list[EventRow], list[BenchmarkQuery], list[Drea
     return events, queries, crystals
 
 
-def generate_dataset(scale: int, seed: int = SEED) -> tuple[list[EventRow], list[BenchmarkQuery], list[DreamCrystal]]:
+def generate_dataset(scale: int, seed: int | None = SEED) -> tuple[list[EventRow], list[BenchmarkQuery], list[DreamCrystal]]:
     """Generate deterministic event log of exact `scale` rows across >=240 sessions."""
+    effective_seed = SEED if seed is None else int(seed)
     if scale < 200:
         raise ValueError(f"Scale must be >= 200 to embed all signal rows, got {scale}")
     signal_events, queries, crystals = build_signal_spec()
-    rng = random.Random(seed + scale)
+    rng = random.Random(effective_seed + scale)
     base_ts = datetime(2026, 10, 1, 0, 0, 0, tzinfo=timezone.utc)
 
     # Ensure >= 240 distinct sessions at 1K, scaling cleanly up to 800 at 50K

@@ -98,6 +98,23 @@ except ImportError:
         _spec.loader.exec_module(sangha_vcs)
     else:
         sangha_vcs = None
+
+try:
+    import glass_newsroom_hooks
+except ImportError:
+    import importlib.util
+    import sys as _sys
+    _gnh_path = Path(__file__).resolve().parent / "glass_newsroom_hooks.py"
+    if _gnh_path.exists():
+        _spec = importlib.util.spec_from_file_location("glass_newsroom_hooks", _gnh_path)
+        if _spec is not None and _spec.loader is not None:
+            glass_newsroom_hooks = importlib.util.module_from_spec(_spec)
+            _sys.modules["glass_newsroom_hooks"] = glass_newsroom_hooks
+            _spec.loader.exec_module(glass_newsroom_hooks)
+        else:
+            glass_newsroom_hooks = None
+    else:
+        glass_newsroom_hooks = None
 BOARD = ROOT / "board"
 SANGHA_DIR = ROOT / ".sangha"
 INBOX_DIR = SANGHA_DIR / "inbox"
@@ -856,6 +873,51 @@ def cmd_post(args):
             for score, post in similar:
                 print(f"    {score:.2f}  #{post['seq']}  {post['title']}  ({post['file']})")
 
+    # Optional Glass Law 1 / Newsroom hot-path hook on sangha post
+    glass_header_lines = ""
+    if (getattr(args, "glass_eval", False) or getattr(args, "newsroom_card", False)) and glass_newsroom_hooks is not None:
+        _gnh = glass_newsroom_hooks
+        _fsm = _gnh.InterruptionBudgetFSM(
+            state_path=SANGHA_DIR / "glass_budget_state.json",
+            audit_log_path=SANGHA_DIR / "glass_audit.jsonl",
+        )
+        _kekkai = bool(getattr(args, "kekkai_veto", False))
+        _sev = "critical" if _kekkai or post_type == "flag" else ("warn" if post_type == "question" else "info")
+        _rev = "irreversible" if _kekkai else "reversible"
+        if getattr(args, "newsroom_card", False):
+            _hook = _gnh.NewsroomHotPathHook(fsm=_fsm, ledger_path=SANGHA_DIR / "newsroom_cards.jsonl")
+            _rev_res = _hook.review(
+                event_id=f"post-{int(time.time() * 1000)}",
+                worker_agent=author,
+                headline=title,
+                artifact_paths=[scope or "board/dispatch.md"],
+                key_decisions=[body.splitlines()[0][:160] if body else title],
+                severity_hint=_sev,
+                confidence=0.95 if provenance == "computed" else 0.85,
+                reversibility=_rev,
+                kekkai_veto=_kekkai,
+            )
+            _dec = _rev_res["escalation_decision"]
+            _ptr_json = json.dumps(_rev_res["cpr_pointer"], sort_keys=True, separators=(",", ":"))
+            glass_header_lines += f"> Glass-Tier: {_dec['tier']}\n> Newsroom-CPR: {_ptr_json}\n"
+            if _dec.get("halt_execution"):
+                sys.exit(f"Error: Glass Kekkai veto halted post '{title}': {_dec.get('reason')}")
+        else:
+            _sig = _gnh.EventSignal(
+                event_id=f"post-{int(time.time() * 1000)}",
+                source=author,
+                severity_hint=_sev,
+                confidence=0.95 if provenance == "computed" else 0.85,
+                reversibility=_rev,
+                kekkai_veto=_kekkai,
+                summary=title,
+                dedup_key=f"post:{author}:{title}",
+            )
+            _dec = _fsm.evaluate(_sig)
+            glass_header_lines += f"> Glass-Tier: {_dec.tier}\n"
+            if _dec.halt_execution:
+                sys.exit(f"Error: Glass Kekkai veto halted post '{title}': {_dec.reason}")
+
     # Try posting via Bridge HTTP if running
     try:
         req = urllib.request.Request(
@@ -918,7 +980,7 @@ def cmd_post(args):
         if parts:
             meta_line = "> " + " · ".join(parts) + "\n"
 
-        extra_headers = ""
+        extra_headers = glass_header_lines
         if hop is not None:
             extra_headers += f"> Hop: {hop}\n"
         if thread:
@@ -3628,6 +3690,138 @@ def cmd_credit(args):
     return 0
 
 
+def _glass_fsm():
+    if glass_newsroom_hooks is None:
+        sys.exit("Error: glass_newsroom_hooks module not available")
+    return glass_newsroom_hooks.InterruptionBudgetFSM(
+        state_path=SANGHA_DIR / "glass_budget_state.json",
+        audit_log_path=SANGHA_DIR / "glass_audit.jsonl",
+    )
+
+
+def cmd_glass_eval(args):
+    """Evaluate an EventSignal against Glass Law 1 InterruptionBudgetFSM."""
+    fsm = _glass_fsm()
+    gnh = glass_newsroom_hooks
+    sig = gnh.EventSignal(
+        event_id=args.event_id or f"ev-{int(time.time() * 1000)}",
+        source=args.source or detect_agent_default(),
+        severity_hint=args.severity,
+        confidence=float(args.confidence),
+        reversibility=args.reversibility,
+        kekkai_veto=bool(args.kekkai_veto),
+        summary=args.summary,
+        dedup_key=args.dedup_key or f"{args.source or 'cli'}:{args.summary[:64]}",
+    )
+    decision = fsm.evaluate(sig)
+    flushed_deck = None
+    if getattr(args, "flush_deck", False):
+        flushed_deck = fsm.flush_review_deck(f"deck-{sig.event_id}")
+
+    posted = False
+    if getattr(args, "post", False) and (decision.tier == "RED" or flushed_deck is not None):
+        target = "@lucas" if decision.tier == "RED" else "@all"
+        ptype = "flag" if decision.tier == "RED" else "note"
+        title = f"[{decision.tier}] {sig.summary[:80]}"
+        body_obj = flushed_deck if flushed_deck is not None else decision.to_dict()
+        post_ns = argparse.Namespace(
+            title=title,
+            target=target,
+            author=getattr(args, "author", None) or sig.source,
+            body=f"```json\n{json.dumps(body_obj, indent=2)}\n```",
+            type=ptype,
+            scope="glass-law-1",
+            expires=None,
+            room="ops",
+            thread=None,
+            hop=None,
+            provenance="computed",
+            no_similarity=True,
+        )
+        if getattr(args, "json", False):
+            import contextlib as _ctxlib
+            import io as _io
+            with _ctxlib.redirect_stdout(_io.StringIO()):
+                cmd_post(post_ns)
+        else:
+            cmd_post(post_ns)
+        posted = True
+
+    out = {
+        "decision": decision.to_dict(),
+        "amber_pending": len(fsm.amber_deck),
+        "flushed_deck": flushed_deck,
+        "posted": posted,
+    }
+    if getattr(args, "json", False):
+        print(json.dumps(out, indent=2))
+    else:
+        print(f"Glass Law 1 -> {decision.tier} ({decision.reason}), budget_remaining={decision.budget_remaining}, amber_pending={len(fsm.amber_deck)}")
+    return 0
+
+
+def cmd_newsroom_review(args):
+    """Run Newsroom hot-path $0 S0/S1 review hook + Glass Law 1 gate + <=600B CPR."""
+    fsm = _glass_fsm()
+    gnh = glass_newsroom_hooks
+    hook = gnh.NewsroomHotPathHook(fsm=fsm, ledger_path=SANGHA_DIR / "newsroom_cards.jsonl")
+    artifacts = list(getattr(args, "artifact", None) or []) or ["scripts/sangha.py"]
+    decisions = list(getattr(args, "decision", None) or []) or [args.headline]
+    result = hook.review(
+        event_id=args.event_id or f"nr-{int(time.time() * 1000)}",
+        worker_agent=args.worker or detect_agent_default(),
+        headline=args.headline,
+        artifact_paths=artifacts,
+        key_decisions=decisions,
+        severity_hint=args.severity,
+        confidence=float(args.confidence),
+        reversibility=args.reversibility,
+        kekkai_veto=bool(args.kekkai_veto),
+        question=args.question,
+        worker_rationale=args.rationale,
+        findings_summary=args.findings,
+        emit_deck_if_ready=bool(getattr(args, "flush_deck", False)),
+    )
+
+    posted = False
+    wb = result.get("whiteboard_payload")
+    if getattr(args, "post", False) and wb is not None:
+        if result["escalation_decision"]["tier"] == "RED" or result.get("flushed_review_deck") is not None:
+            post_ns = argparse.Namespace(
+                title=wb["title"],
+                target=wb["target"],
+                author=getattr(args, "author", None) or args.worker or detect_agent_default(),
+                body=wb["body"],
+                type=wb["type"],
+                scope="newsroom-hot-path",
+                expires=None,
+                room="ops",
+                thread=None,
+                hop=None,
+                provenance=wb["provenance"],
+                no_similarity=True,
+            )
+            if getattr(args, "json", False):
+                import contextlib as _ctxlib
+                import io as _io
+                with _ctxlib.redirect_stdout(_io.StringIO()):
+                    cmd_post(post_ns)
+            else:
+                cmd_post(post_ns)
+            posted = True
+    result["posted"] = posted
+
+    if getattr(args, "json", False):
+        print(json.dumps(result, indent=2))
+    else:
+        dec = result["escalation_decision"]
+        print(
+            f"Newsroom Review [{dec['tier']}] card={result['card']['card_id']} "
+            f"cpr_bytes={result['cpr_pointer_bytes']}B (<=600B) cost_cu={result['interrogation']['cost_cu']}"
+        )
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="Sangha Whiteboard CLI & Agora Dispatcher")
     sub = p.add_subparsers(dest="subcommand", required=True)
@@ -3653,6 +3847,46 @@ def main():
                         help="Skip the near-duplicate check before posting")
     p_post.add_argument("--federation", default="fleet", choices=["local", "fleet", "external"],
                         help="Federation tier: local (device only), fleet (synced mesh), external (public gateway)")
+    p_post.add_argument("--glass-eval", action="store_true",
+                        help="Evaluate dispatch through Glass Law 1 InterruptionBudgetFSM")
+    p_post.add_argument("--newsroom-card", action="store_true",
+                        help="Run Newsroom hot-path review and attach <=600B CPR pointer")
+    p_post.add_argument("--kekkai-veto", action="store_true",
+                        help="Mark dispatch with Kekkai constitutional veto (triggers RED halt)")
+
+    # glass-eval (Glass Law 1 InterruptionBudgetFSM CLI)
+    p_glass = sub.add_parser("glass-eval", help="Evaluate an event through Glass Law 1 InterruptionBudgetFSM")
+    p_glass.add_argument("--event-id", default=None, help="Event identifier")
+    p_glass.add_argument("--source", default=None, help="Event source agent")
+    p_glass.add_argument("--severity", default="info", choices=["info", "warn", "critical"], help="Severity hint")
+    p_glass.add_argument("--confidence", type=float, default=0.90, help="Confidence in [0,1]")
+    p_glass.add_argument("--reversibility", default="reversible", choices=["reversible", "bounded", "irreversible"])
+    p_glass.add_argument("--kekkai-veto", action="store_true", help="Trigger Kekkai safety override")
+    p_glass.add_argument("--summary", required=True, help="Event summary")
+    p_glass.add_argument("--dedup-key", default=None, help="Deduplication key")
+    p_glass.add_argument("--flush-deck", action="store_true", help="Flush accumulated AMBER REVIEW_DECK")
+    p_glass.add_argument("--post", action="store_true", help="Post RED or flushed AMBER deck to Sangha board")
+    p_glass.add_argument("--author", default=None, help="Author override when --post is used")
+    p_glass.add_argument("--json", action="store_true", help="Machine-readable output")
+
+    # newsroom-review (Newsroom #214 hot-path review hook CLI)
+    p_nr = sub.add_parser("newsroom-review", help="Run Newsroom $0 S0/S1 hot-path review and emit <=600B CPR pointer")
+    p_nr.add_argument("--event-id", default=None, help="Event identifier")
+    p_nr.add_argument("--worker", default=None, help="Worker agent name")
+    p_nr.add_argument("--headline", required=True, help="EditorBriefCard headline")
+    p_nr.add_argument("--artifact", action="append", default=None, help="Artifact path (repeatable)")
+    p_nr.add_argument("--decision", action="append", default=None, help="Key decision line (repeatable)")
+    p_nr.add_argument("--severity", default="info", choices=["info", "warn", "critical"], help="Severity hint")
+    p_nr.add_argument("--confidence", type=float, default=0.90, help="Confidence in [0,1]")
+    p_nr.add_argument("--reversibility", default="reversible", choices=["reversible", "bounded", "irreversible"])
+    p_nr.add_argument("--kekkai-veto", action="store_true", help="Trigger Kekkai safety override")
+    p_nr.add_argument("--question", default="Why this implementation approach and what invariant changed?")
+    p_nr.add_argument("--rationale", default="Deterministic local verification passed.")
+    p_nr.add_argument("--findings", default=None, help="Optional Reporter findings summary")
+    p_nr.add_argument("--flush-deck", action="store_true", help="Flush AMBER REVIEW_DECK when ready")
+    p_nr.add_argument("--post", action="store_true", help="Post RED interrupt or flushed deck to Sangha board")
+    p_nr.add_argument("--author", default=None, help="Author override when --post is used")
+    p_nr.add_argument("--json", action="store_true", help="Machine-readable output")
 
     # inbox
     p_inbox = sub.add_parser("inbox", help="View agent inbox")
@@ -3990,6 +4224,10 @@ def main():
             sangha_registry.cmd_leave(args)
         else:
             sys.exit("Error: sangha_registry module not available")
+    elif args.subcommand == "glass-eval":
+        sys.exit(cmd_glass_eval(args))
+    elif args.subcommand == "newsroom-review":
+        sys.exit(cmd_newsroom_review(args))
 
 if __name__ == "__main__":
     main()

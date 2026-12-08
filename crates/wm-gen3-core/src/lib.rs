@@ -29,6 +29,7 @@ pub mod attestation;
 pub mod attractor;
 pub mod belief;
 pub mod bicameral;
+pub mod branch_supersession;
 pub mod capability;
 pub mod catuskoti;
 pub mod causal;
@@ -155,6 +156,11 @@ pub use adversarial_guard::{
 pub use factory::{FactoryAdjudication, FactoryCandidate, SoftwareFactory, SoftwareFactoryConfig};
 pub use novelty_gate::{
     CountMinSketch, HyperLogLog14, NoveltyDecision, NoveltyGate, SurpriseGate, SurpriseObservation,
+};
+pub use branch_supersession::{
+    BranchContext, BranchForagingAction, BranchPolicyEvaluation, BranchRecallResult,
+    BranchSupersessionOutcome, BranchSupersessionRequest, BranchSupersessionStatus, BranchTag,
+    evaluate_branch_hits, extract_branch_tag,
 };
 pub use ops::{
     ConsentRing, EvidenceBundle, EvidenceCoverage, EvidenceDisposition, HermitCrabSanctuary,
