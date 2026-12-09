@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 import subprocess
 import sys
+import tempfile
+import unittest
 from pathlib import Path
 from typing import Any, Dict, List, Optional
-
-import pytest
 
 SCRIPTS_DIR = Path(__file__).resolve().parents[1]
 if str(SCRIPTS_DIR) not in sys.path:
@@ -137,15 +137,15 @@ class _InMemoryBranchBackend:
         return {"hits": hits[:limit], "needs_reforage": False}
 
 
-def test_assert_isolated_store_refuses_global_gen3(tmp_path: Path) -> None:
-    with pytest.raises(RuntimeError, match="Refusing to mutate global Gen3 store"):
+def _run_assert_isolated_store_refuses_global_gen3(tc: unittest.TestCase, tmp_path: Path) -> None:
+    with tc.assertRaisesRegex(RuntimeError, "Refusing to mutate global Gen3 store"):
         _assert_isolated_store(FORBIDDEN_GLOBAL_GEN3_STORE)
-    with pytest.raises(RuntimeError, match="Refusing to mutate global Gen3 store"):
+    with tc.assertRaisesRegex(RuntimeError, "Refusing to mutate global Gen3 store"):
         Wm3BranchClient(FORBIDDEN_GLOBAL_GEN3_STORE / "sub")
     _assert_isolated_store(tmp_path / "isolated_store")
 
 
-def test_extract_branch_tag_json_and_kv() -> None:
+def _run_extract_branch_tag_json_and_kv() -> None:
     assert extract_branch_tag('{"branch": "main", "commit": "abc1234"}') == BranchTag(
         branch="main", commit="abc1234"
     )
@@ -155,7 +155,7 @@ def test_extract_branch_tag_json_and_kv() -> None:
     assert extract_branch_tag("plain unscoped content") == BranchTag()
 
 
-def test_git_rev_parse_branch_context(tmp_path: Path) -> None:
+def _run_git_rev_parse_branch_context(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
     subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
@@ -179,7 +179,7 @@ def test_git_rev_parse_branch_context(tmp_path: Path) -> None:
     assert ctx_feat.commit != ctx_main.commit
 
 
-def test_forager_detects_branch_switch_reforages_and_supersedes(tmp_path: Path) -> None:
+def _run_forager_detects_branch_switch_reforages_and_supersedes(tmp_path: Path) -> None:
     repo = tmp_path / "repo"
     repo.mkdir()
     subprocess.run(["git", "init", "-b", "main", str(repo)], check=True, capture_output=True)
@@ -262,7 +262,7 @@ def test_forager_detects_branch_switch_reforages_and_supersedes(tmp_path: Path) 
     assert calls == ["main", "feat/v2"]
 
 
-def test_policy_demotes_stale_evidence_hits_and_flags_reforage() -> None:
+def _run_policy_demotes_stale_evidence_hits_and_flags_reforage() -> None:
     policy = BranchSupersessionPolicy()
     ctx = BranchContext(branch="feat/v2", commit="2222222")
     bundle = {
@@ -285,3 +285,27 @@ def test_policy_demotes_stale_evidence_hits_and_flags_reforage() -> None:
     )
     assert stale_only.needs_reforage is True
     assert stale_only.status == "stale_mismatch"
+
+
+class BranchSupersessionPolicyTests(unittest.TestCase):
+    def test_assert_isolated_store_refuses_global_gen3(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_assert_isolated_store_refuses_global_gen3(self, Path(td))
+
+    def test_extract_branch_tag_json_and_kv(self) -> None:
+        _run_extract_branch_tag_json_and_kv()
+
+    def test_git_rev_parse_branch_context(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_git_rev_parse_branch_context(Path(td))
+
+    def test_forager_detects_branch_switch_reforages_and_supersedes(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_forager_detects_branch_switch_reforages_and_supersedes(Path(td))
+
+    def test_policy_demotes_stale_evidence_hits_and_flags_reforage(self) -> None:
+        _run_policy_demotes_stale_evidence_hits_and_flags_reforage()
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -153,14 +153,14 @@ pub use adversarial_guard::{
     fold_confusable_char, normalize_adversarial_text, score_with_stuffing_cap,
     tokenize_adversarial_safe,
 };
-pub use factory::{FactoryAdjudication, FactoryCandidate, SoftwareFactory, SoftwareFactoryConfig};
-pub use novelty_gate::{
-    CountMinSketch, HyperLogLog14, NoveltyDecision, NoveltyGate, SurpriseGate, SurpriseObservation,
-};
 pub use branch_supersession::{
     BranchContext, BranchForagingAction, BranchPolicyEvaluation, BranchRecallResult,
     BranchSupersessionOutcome, BranchSupersessionRequest, BranchSupersessionStatus, BranchTag,
     evaluate_branch_hits, extract_branch_tag,
+};
+pub use factory::{FactoryAdjudication, FactoryCandidate, SoftwareFactory, SoftwareFactoryConfig};
+pub use novelty_gate::{
+    CountMinSketch, HyperLogLog14, NoveltyDecision, NoveltyGate, SurpriseGate, SurpriseObservation,
 };
 pub use ops::{
     ConsentRing, EvidenceBundle, EvidenceCoverage, EvidenceDisposition, HermitCrabSanctuary,

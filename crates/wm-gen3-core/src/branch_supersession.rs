@@ -656,8 +656,9 @@ mod tests {
                 &authority,
                 BranchSupersessionRequest {
                     prior_record_id: old_id,
-                    new_content: "endpoint_router branch=feat/orders-v2 commit=bbbb2222 path=/v2/orders"
-                        .to_string(),
+                    new_content:
+                        "endpoint_router branch=feat/orders-v2 commit=bbbb2222 path=/v2/orders"
+                            .to_string(),
                     new_source: Some("corpus:repo:router".to_string()),
                     reason: "branch_switch:main->feat/orders-v2".to_string(),
                     branch_context: feat_ctx.clone(),

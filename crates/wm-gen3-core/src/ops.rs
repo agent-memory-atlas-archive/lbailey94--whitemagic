@@ -2171,7 +2171,10 @@ impl Substrate {
         f.insert("new_record_id".into(), new_record_id.into());
         f.insert("branch".into(), req.branch_context.branch.into());
         f.insert("commit".into(), req.branch_context.commit.into());
-        f.insert("assertion_id".into(), temporal_assertion.assertion_id.into());
+        f.insert(
+            "assertion_id".into(),
+            temporal_assertion.assertion_id.into(),
+        );
         self.j("branch.superseded", f);
 
         Ok(crate::branch_supersession::BranchSupersessionOutcome {
@@ -5621,9 +5624,9 @@ impl Substrate {
             });
         }
 
-        let branch_eval = branch_ctx
-            .as_ref()
-            .map(|ctx| self.evaluate_branch_hits_for_context(ctx, std::mem::take(&mut hits), target_n));
+        let branch_eval = branch_ctx.as_ref().map(|ctx| {
+            self.evaluate_branch_hits_for_context(ctx, std::mem::take(&mut hits), target_n)
+        });
         if let Some(ref eval) = branch_eval {
             hits = eval.hits.clone();
             selected_json = hits
@@ -5678,7 +5681,10 @@ impl Substrate {
             f.insert("branch_context".into(), serde_json::json!(ctx));
             f.insert("branch_action".into(), serde_json::json!(eval.action));
             f.insert("needs_reforage".into(), eval.needs_reforage.into());
-            f.insert("stale_record_ids".into(), serde_json::json!(eval.stale_record_ids));
+            f.insert(
+                "stale_record_ids".into(),
+                serde_json::json!(eval.stale_record_ids),
+            );
             f.insert(
                 "promoted_record_ids".into(),
                 serde_json::json!(eval.promoted_record_ids),

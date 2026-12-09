@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Pytest suite for Glass 3 Production Laws (#187), Newsroom Hot-Path Hooks (#214), and Sangha integration."""
+"""Unittest suite for Glass 3 Production Laws (#187), Newsroom Hot-Path Hooks (#214), and Sangha integration."""
 
 from __future__ import annotations
 
@@ -13,11 +13,12 @@ import os
 import socket
 import subprocess
 import sys
+import tempfile
 import threading
+import unittest
 from pathlib import Path
 from typing import Any, Dict
-
-import pytest
+from unittest import mock
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPTS_DIR = REPO_ROOT / "scripts"
@@ -89,7 +90,7 @@ def _restore_env(prev: Dict[str, Any]) -> None:
 # Glass Law 1: InterruptionBudgetFSM & Atomic Persistence
 # ---------------------------------------------------------------------------
 
-def test_glass_law1_fsm_transitions_budget_and_kekkai_override(tmp_path: Path) -> None:
+def _run_glass_law1_fsm_transitions_budget_and_kekkai_override(tc: unittest.TestCase, tmp_path: Path) -> None:
     state_file = tmp_path / "budget_state.json"
     audit_file = tmp_path / "glass_audit.jsonl"
     cfg = BudgetConfig(max_red_per_hour=2, min_red_cooldown_s=300.0, amber_batch_limit=2, dedup_window_s=600.0)
@@ -155,19 +156,19 @@ def test_glass_law1_fsm_transitions_budget_and_kekkai_override(tmp_path: Path) -
     assert len(audit_file.read_text(encoding="utf-8").splitlines()) == 9  # 8 evals + 1 deck flush
 
     # Simulated crash before os.replace preserves committed state.json
-    with pytest.raises(RuntimeError, match="simulated power loss"):
+    with tc.assertRaisesRegex(RuntimeError, "simulated power loss"):
         reloaded.save_state(simulate_crash_before_replace=True)
     reloaded_after_crash = InterruptionBudgetFSM(cfg, state_path=state_file)
     assert len(reloaded_after_crash.amber_deck) == 0
 
 
-def test_glass_law1_input_validation() -> None:
+def _run_glass_law1_input_validation(tc: unittest.TestCase) -> None:
     fsm = InterruptionBudgetFSM()
-    with pytest.raises(ValueError, match="severity_hint"):
+    with tc.assertRaisesRegex(ValueError, "severity_hint"):
         fsm.evaluate(EventSignal("e", "s", "fatal", 0.5, "reversible", False, "x", "k", 1.0))
-    with pytest.raises(ValueError, match="reversibility"):
+    with tc.assertRaisesRegex(ValueError, "reversibility"):
         fsm.evaluate(EventSignal("e", "s", "info", 0.5, "unknown", False, "x", "k", 1.0))
-    with pytest.raises(ValueError, match="Confidence"):
+    with tc.assertRaisesRegex(ValueError, "Confidence"):
         fsm.evaluate(EventSignal("e", "s", "info", 1.5, "reversible", False, "x", "k", 1.0))
 
 
@@ -175,7 +176,7 @@ def test_glass_law1_input_validation() -> None:
 # Glass Law 2: TricameralWakeRouter (4-Tier $0 Wake + Frontier Gate)
 # ---------------------------------------------------------------------------
 
-def test_glass_law2_tricameral_wake_escalation_and_zero_cu() -> None:
+def _run_glass_law2_tricameral_wake_escalation_and_zero_cu() -> None:
     # 1. Tier 0 short-circuit when no actionable delta
     r_idle = TricameralWakeRouter(
         army_probe=lambda req: {"status": "resolved", "actionable_delta": False, "elapsed_ms": 1.2, "output": "idle"},
@@ -237,7 +238,7 @@ def test_glass_law2_tricameral_wake_escalation_and_zero_cu() -> None:
     assert all("claude" not in m.lower() for m in r_t4.frontier_stack)
 
 
-def test_glass_law2_unix_socket_and_offline_sandbox(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def _run_glass_law2_unix_socket_and_offline_sandbox(tmp_path: Path) -> None:
     # Real AF_UNIX socket transport test
     sock_path = tmp_path / "wm_huginn.sock"
     srv = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM)
@@ -268,9 +269,9 @@ def test_glass_law2_unix_socket_and_offline_sandbox(tmp_path: Path, monkeypatch:
         srv.close()
 
     # Completely offline router (no sockets and no local binaries) degrades cleanly without crashing
-    monkeypatch.setattr("glass_newsroom_hooks._find_binary", lambda _name: None)
-    offline_router = TricameralWakeRouter(sock_dir=tmp_path / "missing", models_dir=tmp_path / "no-models")
-    res_off = offline_router.route(WakeRequest("w-off", "analyze", allow_frontier=True))
+    with mock.patch("glass_newsroom_hooks._find_binary", lambda _name: None):
+        offline_router = TricameralWakeRouter(sock_dir=tmp_path / "missing", models_dir=tmp_path / "no-models")
+        res_off = offline_router.route(WakeRequest("w-off", "analyze", allow_frontier=True))
     assert res_off.frontier_escalated is True
     assert res_off.resolved_tier == "Tier4"
 
@@ -279,7 +280,7 @@ def test_glass_law2_unix_socket_and_offline_sandbox(tmp_path: Path, monkeypatch:
 # Glass Law 3: MemTSidecarPolicy (Bypass, Branch Invalidation, Atomic Save)
 # ---------------------------------------------------------------------------
 
-def test_glass_law3_memt_bypass_branch_invalidation_and_crash_recovery(tmp_path: Path) -> None:
+def _run_glass_law3_memt_bypass_branch_invalidation_and_crash_recovery(tc: unittest.TestCase, tmp_path: Path) -> None:
     state_file = tmp_path / "state.json"
     policy = MemTSidecarPolicy(state_file, threshold=0.25)
     policy.record_entry(
@@ -326,7 +327,7 @@ def test_glass_law3_memt_bypass_branch_invalidation_and_crash_recovery(tmp_path:
 
     # Crash before os.replace leaves prior committed state.json intact
     committed_before = json.loads(state_file.read_text(encoding="utf-8"))
-    with pytest.raises(RuntimeError, match="simulated power loss"):
+    with tc.assertRaisesRegex(RuntimeError, "simulated power loss"):
         policy.record_entry("uncommitted crash row", topics=["crash"], simulate_crash_before_replace=True)
     assert json.loads(state_file.read_text(encoding="utf-8")) == committed_before
 
@@ -335,7 +336,7 @@ def test_glass_law3_memt_bypass_branch_invalidation_and_crash_recovery(tmp_path:
 # Newsroom Hot-Path Review Hooks (#214)
 # ---------------------------------------------------------------------------
 
-def test_newsroom_builders_validators_and_600b_cpr_pointer(tmp_path: Path) -> None:
+def _run_newsroom_builders_validators_and_600b_cpr_pointer(tc: unittest.TestCase, tmp_path: Path) -> None:
     intr = build_reporter_interrogation(
         interrogation_id="intr-001",
         worker_agent="lane-2-worker",
@@ -349,9 +350,9 @@ def test_newsroom_builders_validators_and_600b_cpr_pointer(tmp_path: Path) -> No
     )
     validate_reporter_interrogation(intr)
 
-    with pytest.raises(ValueError, match="tier"):
+    with tc.assertRaisesRegex(ValueError, "tier"):
         validate_reporter_interrogation(dict(intr, tier="S2"))
-    with pytest.raises(ValueError, match="cost_cu"):
+    with tc.assertRaisesRegex(ValueError, "cost_cu"):
         validate_reporter_interrogation(dict(intr, cost_cu=0.05))
 
     diff = build_decision_diff(
@@ -390,11 +391,11 @@ def test_newsroom_builders_validators_and_600b_cpr_pointer(tmp_path: Path) -> No
     assert len(raw) <= MAX_CPR_POINTER_BYTES
 
     oversized = dict(ptr, headline="X" * 700)
-    with pytest.raises(ValueError, match="exceeds"):
+    with tc.assertRaisesRegex(ValueError, "exceeds"):
         validate_cpr_pointer(oversized)
 
 
-def test_newsroom_hot_path_hook_end_to_end_ledger_and_payloads(tmp_path: Path) -> None:
+def _run_newsroom_hot_path_hook_end_to_end_ledger_and_payloads(tmp_path: Path) -> None:
     state_file = tmp_path / "budget.json"
     ledger_file = tmp_path / "newsroom_cards.jsonl"
     fsm = InterruptionBudgetFSM(BudgetConfig(max_red_per_hour=1, amber_batch_limit=2), state_path=state_file)
@@ -471,7 +472,7 @@ def test_newsroom_hot_path_hook_end_to_end_ledger_and_payloads(tmp_path: Path) -
 # Sangha Integration Tests
 # ---------------------------------------------------------------------------
 
-def test_sangha_glass_eval_newsroom_review_and_post_hooks(tmp_path: Path) -> None:
+def _run_sangha_glass_eval_newsroom_review_and_post_hooks(tc: unittest.TestCase, tmp_path: Path) -> None:
     (tmp_path / "board").mkdir()
     (tmp_path / ".sangha" / "inbox").mkdir(parents=True)
     sangha, prev = _load_sangha_isolated(tmp_path)
@@ -552,7 +553,7 @@ def test_sangha_glass_eval_newsroom_review_and_post_hooks(tmp_path: Path) -> Non
 
         # 4. cmd_post with --kekkai-veto halts execution cleanly before writing board file
         before_count = len(list((tmp_path / "board").glob("*.md")))
-        with pytest.raises(SystemExit, match="Kekkai veto"):
+        with tc.assertRaisesRegex(SystemExit, "Kekkai veto"):
             sangha.cmd_post(argparse.Namespace(
                 title="Blocked Unsafe Post",
                 target="@all",
@@ -575,7 +576,7 @@ def test_sangha_glass_eval_newsroom_review_and_post_hooks(tmp_path: Path) -> Non
         _restore_env(prev)
 
 
-def test_sangha_cli_subprocess_newsroom_and_glass_eval(tmp_path: Path) -> None:
+def _run_sangha_cli_subprocess_newsroom_and_glass_eval(tmp_path: Path) -> None:
     (tmp_path / "board").mkdir()
     (tmp_path / ".sangha" / "inbox").mkdir(parents=True)
     env = dict(os.environ)
@@ -602,3 +603,43 @@ def test_sangha_cli_subprocess_newsroom_and_glass_eval(tmp_path: Path) -> None:
     d2 = json.loads(p2.stdout)
     assert d2["cpr_pointer_bytes"] <= MAX_CPR_POINTER_BYTES
     validate_editor_brief_card(d2["card"])
+
+
+class GlassNewsroomHooksTests(unittest.TestCase):
+    def test_glass_law1_fsm_transitions_budget_and_kekkai_override(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_glass_law1_fsm_transitions_budget_and_kekkai_override(self, Path(td))
+
+    def test_glass_law1_input_validation(self) -> None:
+        _run_glass_law1_input_validation(self)
+
+    def test_glass_law2_tricameral_wake_escalation_and_zero_cu(self) -> None:
+        _run_glass_law2_tricameral_wake_escalation_and_zero_cu()
+
+    def test_glass_law2_unix_socket_and_offline_sandbox(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_glass_law2_unix_socket_and_offline_sandbox(Path(td))
+
+    def test_glass_law3_memt_bypass_branch_invalidation_and_crash_recovery(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_glass_law3_memt_bypass_branch_invalidation_and_crash_recovery(self, Path(td))
+
+    def test_newsroom_builders_validators_and_600b_cpr_pointer(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_newsroom_builders_validators_and_600b_cpr_pointer(self, Path(td))
+
+    def test_newsroom_hot_path_hook_end_to_end_ledger_and_payloads(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_newsroom_hot_path_hook_end_to_end_ledger_and_payloads(Path(td))
+
+    def test_sangha_glass_eval_newsroom_review_and_post_hooks(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_sangha_glass_eval_newsroom_review_and_post_hooks(self, Path(td))
+
+    def test_sangha_cli_subprocess_newsroom_and_glass_eval(self) -> None:
+        with tempfile.TemporaryDirectory() as td:
+            _run_sangha_cli_subprocess_newsroom_and_glass_eval(Path(td))
+
+
+if __name__ == "__main__":
+    unittest.main()
