@@ -101,7 +101,7 @@ required-features = ["operator"]
 
 [dependencies]
 fastembed = { version = "7.5.0", optional = true }
-model2vec-rs = { version = "0.3.0", default-features = false, features = ["local-only"], optional = true }
+model2vec-rs = { version = "0.6.0", default-features = false, features = ["local-only"], optional = true }
 lmdb = "0.8"
 rmp-serde = "1"
 serde = { version = "1", features = ["derive"] }
