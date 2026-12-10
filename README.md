@@ -2,6 +2,7 @@
 
 [![whitemagic.agent](https://dmv.agentcommunity.org/badge?id=UNIT-FA2-46DL)](https://dmv.agentcommunity.org/c/UNIT-FA2-46DL/whitemagic)
 [![AAO Grade A (Report #2, 2026-11-25)](https://api.agentauditoffice.com/v1/badge/8453:96639.svg)](https://agentauditoffice.com/#grade-a)
+[![WhiteMagic Continuity Receipt Verify on x402-list](https://x402-list.com/badge/whitemagic-continuity-receipt-verify.svg)](https://x402-list.com/services/whitemagic-continuity-receipt-verify?utm_source=badge&utm_medium=referral&utm_campaign=embed)
 
 A local-first memory layer for MCP agents.
 
